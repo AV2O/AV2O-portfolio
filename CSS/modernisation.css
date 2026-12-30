@@ -958,10 +958,10 @@ html { scroll-behavior: smooth; }
 body { animation: entree-page .55s ease both; }
 @keyframes entree-page { from { opacity: 0; } to { opacity: 1; } }
 .reveal-premium {
-  opacity: 0; transform: translateY(54px) scale(.985); filter: blur(4px);
-  transition: opacity .95s cubic-bezier(.2,.8,.2,1), transform .95s cubic-bezier(.2,.8,.2,1), filter .95s ease;
+  opacity: 0; transform: translateY(42px);
+  transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1);
 }
-.reveal-premium.visible { opacity: 1; transform: none; filter: none; }
+.reveal-premium.visible { opacity: 1; transform: none; }
 .hero { position: relative; overflow: hidden; }
 .hero::before {
   content: ""; position: absolute; inset: -12% -6%; pointer-events: none;
