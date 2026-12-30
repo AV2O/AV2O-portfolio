@@ -1468,3 +1468,4 @@ main > section.section-jeu { width: min(900px, 100%); }
 .form-rgpd label { align-items:flex-start !important; }
 .form-rgpd input { margin-top:3px !important; }
 .form-rgpd input { margin-top:8px !important; }
+.form-rgpd input { width:14px !important; height:14px !important; margin-top:6px !important; }
