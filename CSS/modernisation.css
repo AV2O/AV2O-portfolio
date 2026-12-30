@@ -1429,3 +1429,6 @@ main > section.section-jeu { width: min(900px, 100%); }
   .nav-footer { justify-content: flex-end; }
 }
 .footer-logo img { display: block; }
+
+/* Footer pas colle en bas */
+#foot { position: relative; bottom: auto; }
