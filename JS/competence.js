@@ -20,3 +20,13 @@ document.addEventListener("DOMContentLoaded", () => {
     header.addEventListener("click", basculer);
   });
 });
+
+/* Filet de securite : clic dans la zone fleche, meme si une couche couvre */
+document.addEventListener("mousedown", (e) => {
+  document.querySelectorAll(".accordion-header").forEach((header) => {
+    const r = header.getBoundingClientRect();
+    if (e.clientX >= r.right - 90 && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+      if (!e.target.closest(".accordion-header")) header.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    }
+  });
+}, true);
