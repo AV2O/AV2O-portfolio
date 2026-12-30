@@ -1389,3 +1389,9 @@ main > section.section-jeu { width: min(900px, 100%); }
 .legal-links a { color: rgba(255,255,255,.65); text-decoration: none; }
 .legal-links a:hover { color: #00d4ff; }
 @media (min-width: 1024px) { .footer-container { grid-template-columns: 1fr 1fr; } .footer-legal { grid-column: 1 / -1; } }
+
+/* Footer pleine largeur colle bas, gap reduit */
+#foot { position: sticky; bottom: 0; left: 0; right: 0; width: 100%; margin: 0; padding: 26px 24px 16px; }
+.footer-container { gap: 18px; }
+#foot h3 { margin-bottom: 10px; }
+.footer-legal { padding-top: 12px; }
