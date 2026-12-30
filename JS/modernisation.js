@@ -493,16 +493,3 @@ document.addEventListener("DOMContentLoaded", () => {
   obs.observe(p);
 })();
 
-/* Accordeon : clic delegation fiable, fleche comprise */
-document.addEventListener('click', function (e) {
-  var header = e.target.closest('.accordion-header');
-  if (!header) return;
-  e.stopImmediatePropagation();
-  var item = header.parentElement;
-  var wasActive = item.classList.contains('active');
-  document.querySelectorAll('.accordion-item').forEach(function (it) {
-    it.classList.remove('active');
-    it.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
-  });
-  if (!wasActive) { item.classList.add('active'); header.setAttribute('aria-expanded', 'true'); }
-}, true);
