@@ -1143,3 +1143,17 @@ main > section:not(.hero) h2 + * { margin-top: 54px; }
 footer {
   position: sticky; bottom: 0; z-index: 950;
 }
+
+/* Plus d'espace entre sections, coherence CSS partout */
+main > section:not(.hero) { margin-top: 130px; margin-bottom: 130px; }
+main > section.section-jeu {
+  width: auto; max-width: none; text-align: left;
+  display: block; padding-left: 0; padding-right: 0;
+}
+main > section.section-jeu .jeu-accroche { margin-left: 0; margin-right: auto; text-align: left; }
+main > section.section-jeu .jeu-slot {
+  width: min(900px, 100%); margin-left: auto; margin-right: auto;
+}
+@media (max-width: 767px) {
+  main > section:not(.hero) { margin-top: 80px; margin-bottom: 80px; }
+}
