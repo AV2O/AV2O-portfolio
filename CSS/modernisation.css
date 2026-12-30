@@ -1184,3 +1184,9 @@ main > section:not(.hero) h2 + * { margin-top: 0; }
   main > section:not(.hero) h2 { margin-bottom: 56px; }
   .gallery-section h2 { margin-bottom: 76px; }
 }
+
+/* Voile uniquement pour le carrousel, jamais pour les sections */
+body:not(.carrousel-zoom-actif) .carrousel-voile {
+  opacity: 0 !important; background: transparent !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
