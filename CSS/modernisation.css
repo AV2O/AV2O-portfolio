@@ -1338,3 +1338,12 @@ html, body { overflow-x: hidden; }
 main > section::after { width: 80% !important; margin-left: auto !important; margin-right: auto !important; }
 #qui-suis-je .mot-zoom { transition: opacity .35s ease, transform .35s ease; }
 #qui-suis-je .mot-zoom.visible { animation: mot-bleu-blanc .55s ease forwards; }
+
+/* Anti barre horizontale definitive + cartes contenues + mot blanc apres bleu */
+html, body { overflow-x: clip !important; max-width: 100%; }
+main, main > section { max-width: 100%; }
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.barre { min-width: 0; }
+#qui-suis-je .mot-zoom.visible { animation-fill-mode: both !important; }
