@@ -1014,3 +1014,35 @@ main section:not(.hero)::before {
   main section:not(.hero) { margin: 22px 12px; border-radius: 24px; }
   main section:not(.hero)::before { inset: 5px; border-radius: 19px; }
 }
+
+/* Gloss une section sur deux, pleine largeur, transparent brillant */
+main section:not(.hero) {
+  margin: 0; border-radius: 0; background: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: none; box-shadow: none;
+}
+main section:not(.hero)::before { content: none; }
+main section:not(.hero):nth-of-type(even) {
+  width: 100%;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.045) 28%, rgba(255,255,255,.015) 55%, rgba(0,212,255,.10) 100%);
+  -webkit-backdrop-filter: blur(7px) saturate(180%) brightness(1.18);
+  backdrop-filter: blur(7px) saturate(180%) brightness(1.18);
+  border-top: 2px solid rgba(255,255,255,.65);
+  border-bottom: 2px solid rgba(255,255,255,.45);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.75),
+    inset 0 -14px 28px rgba(255,255,255,.07),
+    inset 0 14px 28px rgba(255,255,255,.10),
+    0 24px 60px rgba(0,0,0,.35);
+}
+/* Jeu centre, fond transparent brillant au lieu de l'opaque */
+.section-jeu { text-align: center; }
+.section-jeu .jeu-slot {
+  margin-left: auto; margin-right: auto;
+  background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.025) 45%, rgba(0,212,255,.08));
+  -webkit-backdrop-filter: blur(8px) saturate(175%) brightness(1.15);
+  backdrop-filter: blur(8px) saturate(175%) brightness(1.15);
+  border: 1.5px solid rgba(255,255,255,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 26px 60px rgba(0,0,0,.38);
+}
