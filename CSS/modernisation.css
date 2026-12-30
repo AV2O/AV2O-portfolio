@@ -1303,3 +1303,11 @@ main > section::before { content: none !important; display: none !important; }
 /* Mot en cours bleu puis blanc, vitesse lecture */
 .mot-zoom { color: #00bfff; transition: opacity .35s ease, transform .35s ease, color .3s ease .18s; }
 .mot-zoom.visible { color: #ffffff; }
+
+/* Correction mots : pas de surlignement, interligne normal, couleur forcee */
+#qui-suis-je .propos p { line-height: 1.55; }
+#qui-suis-je .mot-zoom {
+  display: inline; background: none !important; line-height: inherit;
+  margin: 0; padding: 0; color: #00bfff !important;
+}
+#qui-suis-je .mot-zoom.visible { color: #ffffff !important; }
