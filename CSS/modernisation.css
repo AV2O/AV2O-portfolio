@@ -1267,3 +1267,14 @@ main > section.hero::before {
 
 /* Retrait du trait du haut, bas uniquement */
 main > section::before { content: none !important; display: none !important; }
+
+/* Qui suis-je : anneau bleu tournant, 20% illumine */
+@property --anneau-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.profile-pic {
+  border-radius: 50%; padding: 5px;
+  background: conic-gradient(from var(--anneau-angle), #00e5ff 0%, #00bfff 20%, rgba(0,191,255,.22) 20%, rgba(0,191,255,.22) 100%);
+  animation: anneau-tourne 4s linear infinite;
+  box-shadow: 0 0 28px rgba(0,191,255,.35);
+}
+@keyframes anneau-tourne { to { --anneau-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .profile-pic { animation: none; } }
