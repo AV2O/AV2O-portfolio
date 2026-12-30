@@ -484,9 +484,9 @@ document.addEventListener("DOMContentLoaded", () => {
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
-        p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('visible'); });
+        p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.remove('efface'); void s.offsetWidth; s.classList.add('visible'); });
       } else {
-        p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.remove('visible'); });
+        p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('efface'); s.classList.remove('visible'); });
       }
     });
   }, { threshold: 0, rootMargin: '-35% 0px -35% 0px' });

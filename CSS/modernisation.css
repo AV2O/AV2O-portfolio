@@ -1319,3 +1319,7 @@ main > section::before { content: none !important; display: none !important; }
 }
 
 #qui-suis-je .mot-zoom.visible { animation-fill-mode: backwards; }
+
+/* Bug inverse corrige : bleu a l'ecriture, effacement net */
+#qui-suis-je .mot-zoom.visible { color: #00bfff; }
+#qui-suis-je .mot-zoom.efface { transition: none !important; animation: none !important; opacity: 0 !important; }
