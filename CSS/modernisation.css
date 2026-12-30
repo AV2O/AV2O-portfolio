@@ -1210,3 +1210,14 @@ body:not(.carrousel-zoom-actif) .carrousel-voile {
 main > section:not(.hero):not(:last-of-type)::after {
   width: 80vw; margin-left: calc(50% - 40vw);
 }
+
+/* Galerie soulignee comme les autres, trait separateur force visible */
+.gallery-section h2 { text-decoration: underline !important; text-underline-offset: 10px; }
+main > section:not(.hero):not(:last-of-type)::after {
+  content: "" !important; display: block !important; height: 2px !important;
+  width: 80vw !important; margin: 90px 0 0 calc(50% - 40vw) !important;
+  background: linear-gradient(to right, transparent, #00bfff, transparent) !important;
+}
+@media (max-width: 767px) {
+  main > section:not(.hero):not(:last-of-type)::after { margin-top: 56px !important; }
+}
