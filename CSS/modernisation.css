@@ -1205,3 +1205,8 @@ body:not(.carrousel-zoom-actif) .carrousel-voile {
 
 /* Tourniquet non coupe sur les cotes */
 .tourniquet-scene { overflow: visible; }
+
+/* Trait separateur 80% largeur du site, comme le header */
+main > section:not(.hero):not(:last-of-type)::after {
+  width: 80vw; margin-left: calc(50% - 40vw);
+}
