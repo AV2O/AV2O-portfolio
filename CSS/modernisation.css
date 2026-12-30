@@ -1202,3 +1202,6 @@ body:not(.carrousel-zoom-actif) .carrousel-voile {
   .tourniquet-scene { --tourniquet-rayon: 320px; --tourniquet-carte: 225px; height: 380px; }
   .tourniquet { height: 265px; }
 }
+
+/* Tourniquet non coupe sur les cotes */
+.tourniquet-scene { overflow: visible; }
