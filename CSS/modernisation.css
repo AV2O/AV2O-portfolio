@@ -1414,3 +1414,18 @@ main > section.section-jeu { width: min(900px, 100%); }
 .footer-logo { display: flex; align-items: center; justify-content: center; }
 .footer-logo img { width: min(280px, 80%); height: auto; }
 @media (min-width: 1024px) { .footer-container { grid-template-columns: 1fr 1fr 1fr; align-items: start; } .footer-legal { grid-column: 1 / -1; } }
+
+/* Logo footer premiere colonne */
+.footer-logo { order: -1; }
+.footer-logo img { display: block; opacity: 1; visibility: visible; }
+
+/* Footer segmente logo sociaux navigation */
+@media (min-width: 1024px) {
+  .footer-container { grid-template-columns: 1fr 1.2fr 1fr; }
+  .footer-logo { order: -1; justify-content: flex-start; }
+  .social-section { text-align: center; }
+  .social-links { justify-content: center; }
+  .footer-nav-section { text-align: right; }
+  .nav-footer { justify-content: flex-end; }
+}
+.footer-logo img { display: block; }
