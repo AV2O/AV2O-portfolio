@@ -1278,3 +1278,10 @@ main > section::before { content: none !important; display: none !important; }
 }
 @keyframes anneau-tourne { to { --anneau-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .profile-pic { animation: none; } }
+
+/* Anneau complet en degrade fonce vers illumine */
+.profile-pic {
+  background: conic-gradient(from var(--anneau-angle),
+    rgba(0,60,90,.95) 0%, rgba(0,110,160,.95) 35%,
+    #00bfff 70%, #bffbff 92%, rgba(0,60,90,.95) 100%);
+}
