@@ -1310,7 +1310,7 @@ main > section::before { content: none !important; display: none !important; }
   display: inline; background: none !important; line-height: inherit;
   margin: 0; padding: 0; color: #00bfff !important;
 }
-#qui-suis-je .mot-zoom.visible { color: #ffffff !important; }
+
 
 /* Mot bleu bien visible puis blanc */
 #qui-suis-je .mot-zoom.visible { animation: mot-bleu-blanc .55s ease forwards; }
@@ -1327,3 +1327,6 @@ main > section::before { content: none !important; display: none !important; }
 /* Accordeon competences : clic fiable partout sur l'en-tete */
 .accordion-header { position: relative; z-index: 3; cursor: pointer; }
 .accordion-header h3, .accordion-header .icon { pointer-events: none; }
+
+/* Fleche accordeon : zone de clic pleine largeur */
+.accordion-header::after { content: ""; position: absolute; inset: 0; }
