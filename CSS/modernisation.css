@@ -1329,4 +1329,7 @@ main > section::before { content: none !important; display: none !important; }
 .accordion-header h3, .accordion-header .icon { pointer-events: none; }
 
 /* Fleche accordeon : zone de clic pleine largeur */
-.accordion-header::after { content: ""; position: absolute; inset: 0; }
+
+
+/* Pas de barre horizontale */
+html, body { overflow-x: hidden; }
