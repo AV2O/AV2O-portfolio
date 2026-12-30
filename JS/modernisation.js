@@ -416,3 +416,31 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { passive: true });
   pousser();
 });
+
+/* En descendant aussi : la section qui entre est floue et petite, puis nette et grossit */
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = [...document.querySelectorAll("main > section:not(.hero)")];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let ticking = false;
+  const entree = () => {
+    sections.forEach((section) => {
+      if (section.classList.contains("section-zoom-voile")) return;
+      const zone = section.getBoundingClientRect();
+      const hauteur = window.innerHeight;
+      if (zone.top > hauteur || zone.bottom < 0) return;
+      const progression = Math.min(Math.max((hauteur - zone.top) / (hauteur * 0.75), 0), 1);
+      if (progression < 1 && zone.top > 120) {
+        section.style.filter = `blur(${(1 - progression) * 7}px)`;
+        section.style.transform = `scale(${0.965 + progression * 0.035})`;
+        section.style.opacity = String(0.55 + progression * 0.45);
+      } else if (zone.top <= 120) {
+        section.style.filter = ""; section.style.opacity = "";
+      }
+    });
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(entree); }
+  }, { passive: true });
+  entree();
+});
