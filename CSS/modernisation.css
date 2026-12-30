@@ -1194,3 +1194,11 @@ body:not(.carrousel-zoom-actif) .carrousel-voile {
 /* Galerie : beaucoup plus d'espace titre / tourniquet */
 .gallery-section h2 { margin-bottom: 210px; }
 @media (max-width: 767px) { .gallery-section h2 { margin-bottom: 130px; } }
+
+/* Galerie corrige d'apres capture : titre sans soulignement, tourniquet contenu */
+.gallery-section h2 { text-decoration: none !important; margin-bottom: 70px; }
+.tourniquet-scene { margin-top: 0; height: 360px; overflow: hidden; }
+@media (min-width: 1024px) {
+  .tourniquet-scene { --tourniquet-rayon: 320px; --tourniquet-carte: 225px; height: 380px; }
+  .tourniquet { height: 265px; }
+}
