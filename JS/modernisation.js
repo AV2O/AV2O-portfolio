@@ -309,3 +309,57 @@ document.addEventListener("DOMContentLoaded", () => {
   if (precedent) precedent.addEventListener("click", () => pas(1));
   if (suivant) suivant.addEventListener("click", () => pas(-1));
 });
+
+/* Details premium legers, sans librairie */
+document.addEventListener("DOMContentLoaded", () => {
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sections = document.querySelectorAll("main section, .tourniquet-carte, .carte-projet, .offre-carte");
+  sections.forEach((element) => element.classList.add("reveal-premium"));
+  if (reduit || !("IntersectionObserver" in window)) {
+    sections.forEach((element) => element.classList.add("visible"));
+  } else {
+    const observateur = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        if (entree.isIntersecting) {
+          entree.target.classList.add("visible");
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    sections.forEach((element) => observateur.observe(element));
+  }
+
+  const hero = document.querySelector(".hero");
+  if (hero && !reduit) {
+    hero.addEventListener("pointermove", (evenement) => {
+      const zone = hero.getBoundingClientRect();
+      hero.style.setProperty("--curseur-x", ((evenement.clientX - zone.left) / zone.width * 100) + "%");
+      hero.style.setProperty("--curseur-y", ((evenement.clientY - zone.top) / zone.height * 100) + "%");
+    });
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        hero.style.setProperty("--parallaxe-hero", Math.min(window.scrollY * 0.16, 90) + "px");
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  document.querySelectorAll(".carte-projet, .offre-carte, .competence-carte").forEach((carte) => {
+    carte.classList.add("carte-premium");
+    if (reduit) return;
+    carte.addEventListener("pointermove", (evenement) => {
+      const zone = carte.getBoundingClientRect();
+      const x = (evenement.clientX - zone.left) / zone.width - 0.5;
+      const y = (evenement.clientY - zone.top) / zone.height - 0.5;
+      carte.style.setProperty("--tilt-x", (-y * 5) + "deg");
+      carte.style.setProperty("--tilt-y", (x * 5) + "deg");
+    });
+    carte.addEventListener("pointerleave", () => {
+      carte.style.setProperty("--tilt-x", "0deg");
+      carte.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+});
