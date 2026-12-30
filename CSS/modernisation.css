@@ -1333,3 +1333,8 @@ main > section::before { content: none !important; display: none !important; }
 
 /* Pas de barre horizontale */
 html, body { overflow-x: hidden; }
+
+/* Barre horizontale supprimee a la source + texte bleu puis blanc */
+main > section::after { width: 80% !important; margin-left: auto !important; margin-right: auto !important; }
+#qui-suis-je .mot-zoom { transition: opacity .35s ease, transform .35s ease; }
+#qui-suis-je .mot-zoom.visible { animation: mot-bleu-blanc .55s ease forwards; }
