@@ -1311,3 +1311,9 @@ main > section::before { content: none !important; display: none !important; }
   margin: 0; padding: 0; color: #00bfff !important;
 }
 #qui-suis-je .mot-zoom.visible { color: #ffffff !important; }
+
+/* Mot bleu bien visible puis blanc */
+#qui-suis-je .mot-zoom.visible { animation: mot-bleu-blanc .55s ease forwards; }
+@keyframes mot-bleu-blanc {
+  0% { color: #00bfff; } 55% { color: #00bfff; } 100% { color: #ffffff; }
+}
