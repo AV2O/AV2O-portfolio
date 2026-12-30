@@ -489,6 +489,6 @@ document.addEventListener("DOMContentLoaded", () => {
         p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.remove('visible'); });
       }
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0, rootMargin: '-35% 0px -35% 0px' });
   obs.observe(p);
 })();

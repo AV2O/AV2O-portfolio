@@ -1317,3 +1317,5 @@ main > section::before { content: none !important; display: none !important; }
 @keyframes mot-bleu-blanc {
   0% { color: #00bfff; } 55% { color: #00bfff; } 100% { color: #ffffff; }
 }
+
+#qui-suis-je .mot-zoom.visible { animation-fill-mode: backwards; }
