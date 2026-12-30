@@ -477,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
     var s = document.createElement('span');
     s.className = 'mot-zoom';
     s.textContent = mot;
-    s.style.transitionDelay = (i * 55) + 'ms';
+    s.style.transitionDelay = (i * 185) + 'ms';
     p.appendChild(s);
     p.appendChild(document.createTextNode(' '));
   });

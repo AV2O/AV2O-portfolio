@@ -1299,3 +1299,7 @@ main > section::before { content: none !important; display: none !important; }
 .mot-zoom { display: inline-block; opacity: 0; transform: scale(.6); transition: opacity .45s ease, transform .45s ease; }
 .mot-zoom.visible { opacity: 1; transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .mot-zoom { opacity: 1; transform: none; transition: none; } }
+
+/* Mot en cours bleu puis blanc, vitesse lecture */
+.mot-zoom { color: #00bfff; transition: opacity .35s ease, transform .35s ease, color .3s ease .18s; }
+.mot-zoom.visible { color: #ffffff; }
