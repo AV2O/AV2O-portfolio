@@ -1323,3 +1323,7 @@ main > section::before { content: none !important; display: none !important; }
 /* Bug inverse corrige : bleu a l'ecriture, effacement net */
 #qui-suis-je .mot-zoom.visible { color: #00bfff; }
 #qui-suis-je .mot-zoom.efface { transition: none !important; animation: none !important; opacity: 0 !important; }
+
+/* Accordeon competences : clic fiable partout sur l'en-tete */
+.accordion-header { position: relative; z-index: 3; cursor: pointer; }
+.accordion-header h3, .accordion-header .icon { pointer-events: none; }
