@@ -1079,3 +1079,21 @@ main > section {
 @media (prefers-reduced-motion: reduce) {
   main > section { position: static; min-height: 0; }
 }
+
+/* Jeu vraiment centre + grande ombre bleue au curseur, PC uniquement */
+main > section.section-jeu {
+  width: min(900px, 100%);
+  max-width: 900px;
+  margin-left: auto; margin-right: auto;
+  align-self: center;
+}
+main > section.section-jeu .jeu-slot { width: 100%; margin-inline: auto; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(720px circle at var(--ombre-x, 50%) var(--ombre-y, 40%),
+      rgba(0,170,255,.34) 0%, rgba(0,120,255,.18) 38%, transparent 68%);
+    opacity: 0; transition: opacity .45s ease;
+  }
+  body.ombre-bleue-active::after { opacity: 1; }
+}
