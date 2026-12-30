@@ -1408,3 +1408,9 @@ main > section.section-jeu { width: min(900px, 100%); }
 .social-link { border-radius: 12px; padding: 10px 18px; background: rgba(255,255,255,.04); }
 .social-link svg { width: 20px; height: 20px; flex: none; }
 .social-link span { background: none !important; text-decoration: none !important; padding: 0 !important; margin: 0 !important; line-height: 1; }
+
+/* Footer grid 3 colonnes + logo */
+.footer-container { display: grid; grid-template-columns: 1fr; gap: 22px; justify-content: stretch; }
+.footer-logo { display: flex; align-items: center; justify-content: center; }
+.footer-logo img { width: min(280px, 80%); height: auto; }
+@media (min-width: 1024px) { .footer-container { grid-template-columns: 1fr 1fr 1fr; align-items: start; } .footer-legal { grid-column: 1 / -1; } }
