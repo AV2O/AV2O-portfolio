@@ -1438,3 +1438,6 @@ main > section.section-jeu { width: min(900px, 100%); }
 .page-legale h1 { margin-bottom: 12px; }
 .page-legale h2 { color: #00d4ff; margin: 34px 0 8px; }
 .page-legale a { color: #00d4ff; }
+
+/* Titres projets plus gros */
+.project-card h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; line-height: 1.15; }
