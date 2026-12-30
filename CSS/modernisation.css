@@ -952,3 +952,38 @@ body.carrousel-zoom-actif .ecran-pc {
 @media (prefers-reduced-motion: reduce) {
   .tourniquet-btn { transition: none; }
 }
+
+/* Details premium legers : transitions, parallaxe, curseur, micro-interactions */
+html { scroll-behavior: smooth; }
+body { animation: entree-page .55s ease both; }
+@keyframes entree-page { from { opacity: 0; } to { opacity: 1; } }
+.reveal-premium {
+  opacity: 0; transform: translateY(34px);
+  transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.reveal-premium.visible { opacity: 1; transform: none; }
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -12% -6%; pointer-events: none;
+  background: radial-gradient(560px circle at var(--curseur-x, 70%) var(--curseur-y, 35%), rgba(0,212,255,.16), transparent 62%);
+  transform: translateY(var(--parallaxe-hero, 0px));
+  transition: background .25s ease;
+}
+.btn-hero, .nav-menu a, button {
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+.btn-hero:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(0,180,220,.28); }
+.btn-hero:active { transform: translateY(0) scale(.98); }
+.carte-premium {
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+  will-change: transform;
+}
+.carte-premium:hover {
+  transform: translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  box-shadow: 0 26px 60px rgba(0,0,0,.38), 0 0 0 1px rgba(0,212,255,.22);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; }
+  .reveal-premium { opacity: 1; transform: none; transition: none; }
+}
