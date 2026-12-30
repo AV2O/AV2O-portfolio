@@ -466,3 +466,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { passive: true });
   setInterval(nettoyer, 120);
 });
+
+/* Texte Qui suis-je : apparition mot par mot avec zoom */
+(function () {
+  var p = document.querySelector('#qui-suis-je .propos p');
+  if (!p || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var mots = p.textContent.trim().split(/\s+/);
+  p.textContent = '';
+  mots.forEach(function (mot, i) {
+    var s = document.createElement('span');
+    s.className = 'mot-zoom';
+    s.textContent = mot;
+    s.style.transitionDelay = (i * 55) + 'ms';
+    p.appendChild(s);
+    p.appendChild(document.createTextNode(' '));
+  });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('visible'); });
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.25 });
+  obs.observe(p);
+})();
