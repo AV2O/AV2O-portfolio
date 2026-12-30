@@ -1308,7 +1308,7 @@ main > section::before { content: none !important; display: none !important; }
 #qui-suis-je .propos p { line-height: 1.55; }
 #qui-suis-je .mot-zoom {
   display: inline; background: none !important; line-height: inherit;
-  margin: 0; padding: 0; color: #00bfff !important;
+  margin: 0; padding: 0; color: #00bfff;
 }
 
 
@@ -1347,3 +1347,6 @@ main, main > section { max-width: 100%; }
 @media (min-width: 1024px) { .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .barre { min-width: 0; }
 #qui-suis-je .mot-zoom.visible { animation-fill-mode: both !important; }
+
+/* Mot fini blanc, sans important qui bloque l animation */
+#qui-suis-je .mot-zoom.visible { color: #ffffff; animation: mot-bleu-blanc .55s ease both; }
