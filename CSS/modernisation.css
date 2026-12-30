@@ -1264,3 +1264,6 @@ main > section.hero::before {
   main > section::before { margin-bottom: 56px !important; }
   main > section.hero::before { margin: 0 !important; }
 }
+
+/* Retrait du trait du haut, bas uniquement */
+main > section::before { content: none !important; display: none !important; }
