@@ -1248,3 +1248,19 @@ main > section:not(.hero)::after {
 @media (max-width: 767px) {
   main > section:not(.hero)::after { margin-top: 56px !important; }
 }
+
+/* Trait en haut ET en bas de toutes les sections */
+main > section { position: relative; }
+main > section::before {
+  content: "" !important; display: block !important; height: 2px !important;
+  width: 80vw !important; margin: 0 0 90px calc(50% - 40vw) !important;
+  background: linear-gradient(to right, transparent, #00bfff, transparent) !important;
+}
+main > section.hero::before {
+  position: absolute !important; left: 50% !important; top: 18px !important;
+  transform: translateX(-50%); margin: 0 !important;
+}
+@media (max-width: 767px) {
+  main > section::before { margin-bottom: 56px !important; }
+  main > section.hero::before { margin: 0 !important; }
+}
