@@ -1231,3 +1231,10 @@ main > section.hero::after {
 @media (max-width: 767px) {
   main > section.hero::after { margin-top: 56px !important; }
 }
+
+/* Premiere section : trait en bas sans casser le hero */
+main > section.hero { position: relative; }
+main > section.hero::after {
+  position: absolute !important; left: 50% !important; bottom: 18px !important;
+  transform: translateX(-50%); margin: 0 !important;
+}
