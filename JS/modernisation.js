@@ -363,3 +363,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+/* Grande ombre bleue qui suit le curseur, PC uniquement */
+document.addEventListener("DOMContentLoaded", () => {
+  const pc = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
+  if (!pc.matches) return;
+  window.addEventListener("pointermove", (evenement) => {
+    document.body.classList.add("ombre-bleue-active");
+    document.body.style.setProperty("--ombre-x", evenement.clientX + "px");
+    document.body.style.setProperty("--ombre-y", evenement.clientY + "px");
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => document.body.classList.remove("ombre-bleue-active"));
+});
