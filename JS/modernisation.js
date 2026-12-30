@@ -462,7 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let minuteur;
   window.addEventListener("scroll", () => {
     clearTimeout(minuteur);
-    minuteur = setTimeout(nettoyer, 90);
+    minuteur = setTimeout(nettoyer, 16);
   }, { passive: true });
-  setInterval(nettoyer, 700);
+  setInterval(nettoyer, 120);
 });
