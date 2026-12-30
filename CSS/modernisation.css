@@ -1131,3 +1131,15 @@ main > section {
   background-image: none; box-shadow: none;
 }
 main > section:not(:last-of-type)::after { content: none !important; background: none !important; height: 0; margin: 0; }
+
+/* Titres a gauche, ligne bleue pleine largeur, plus d'espace */
+main > section:not(.hero) h2 {
+  text-align: left; margin-bottom: 18px; padding-bottom: 16px;
+  border-bottom: 2px solid rgba(0,180,255,.75);
+  box-shadow: 0 14px 24px -18px rgba(0,180,255,.8);
+}
+main > section:not(.hero) h2 + * { margin-top: 54px; }
+/* Footer colle en bas, hors effet voile */
+footer {
+  position: sticky; bottom: 0; z-index: 950;
+}
