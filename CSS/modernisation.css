@@ -1097,3 +1097,6 @@ main > section.section-jeu .jeu-slot { width: 100%; margin-inline: auto; }
   }
   body.ombre-bleue-active::after { opacity: 1; }
 }
+
+/* Ombre bleue curseur retiree a la demande d'Abou */
+body::after { content: none !important; background: none !important; opacity: 0 !important; }
