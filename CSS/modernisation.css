@@ -1465,3 +1465,5 @@ main > section.section-jeu { width: min(900px, 100%); }
 .form-rgpd label { align-items:center; }
 .form-rgpd label span, .form-rgpd a { background:none !important; text-decoration:none !important; box-shadow:none !important; border-bottom:none !important; }
 .form-rgpd a { text-decoration:underline !important; text-underline-offset:3px; }
+.form-rgpd label { align-items:flex-start !important; }
+.form-rgpd input { margin-top:3px !important; }
