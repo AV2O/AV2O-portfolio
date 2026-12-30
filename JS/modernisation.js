@@ -313,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* Details premium legers, sans librairie */
 document.addEventListener("DOMContentLoaded", () => {
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sections = document.querySelectorAll("main section, .tourniquet-carte, .carte-projet, .offre-carte");
+  const sections = document.querySelectorAll("main section:not(.hero)");
   sections.forEach((element) => element.classList.add("reveal-premium"));
   if (reduit || !("IntersectionObserver" in window)) {
     sections.forEach((element) => element.classList.add("visible"));
