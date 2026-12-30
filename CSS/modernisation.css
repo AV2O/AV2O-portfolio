@@ -1173,3 +1173,14 @@ main > section:not(.hero):not(:last-of-type)::after {
 @media (max-width: 767px) {
   main > section:not(.hero):not(:last-of-type)::after { margin-top: 56px; }
 }
+
+/* Retrait voile au survol des sections, grand gap sous les titres */
+body.voile-main-actif .carrousel-voile { opacity: 0 !important; }
+main > section.section-zoom-voile { transform: none !important; z-index: auto !important; }
+main > section:not(.hero) h2 { margin-bottom: 90px; }
+main > section:not(.hero) h2 + * { margin-top: 0; }
+.gallery-section h2 { margin-bottom: 120px; }
+@media (max-width: 767px) {
+  main > section:not(.hero) h2 { margin-bottom: 56px; }
+  .gallery-section h2 { margin-bottom: 76px; }
+}
