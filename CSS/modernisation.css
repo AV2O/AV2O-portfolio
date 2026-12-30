@@ -1374,3 +1374,18 @@ main > section.section-jeu { width: min(900px, 100%); }
 .accordion { position: relative; z-index: 10; }
 .accordion-header { position: relative; z-index: 3; width: 100%; min-height: 64px; padding-right: 1rem; cursor: pointer; }
 .accordion-header h3, .accordion-header .icon { pointer-events: none; }
+
+/* Footer propre */
+#foot { padding: 56px 24px 28px; text-align: left; }
+.footer-container { max-width: 1200px; margin: 0 auto; display: grid; gap: 36px; }
+#foot h3 { font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; color: #00d4ff; margin: 0 0 18px; }
+.social-links, .nav-footer { display: flex; flex-wrap: wrap; gap: 10px; }
+.social-link, .nav-footer a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid rgba(0,212,255,.35); border-radius: 999px; color: #fff; text-decoration: none; font-size: .92rem; transition: background .25s ease, transform .25s ease; }
+.social-link svg { width: 17px; height: 17px; }
+.social-link:hover, .nav-footer a:hover { background: rgba(0,212,255,.16); transform: translateY(-2px); }
+.footer-legal { border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; color: rgba(255,255,255,.65); font-size: .88rem; }
+.footer-legal p { margin: 0; }
+.legal-links { display: flex; gap: 22px; }
+.legal-links a { color: rgba(255,255,255,.65); text-decoration: none; }
+.legal-links a:hover { color: #00d4ff; }
+@media (min-width: 1024px) { .footer-container { grid-template-columns: 1fr 1fr; } .footer-legal { grid-column: 1 / -1; } }
