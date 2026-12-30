@@ -1369,3 +1369,8 @@ main > section.section-jeu { width: min(900px, 100%); }
 /* Fleche accordeon taille d origine */
 .accordion-header .icon { padding: 0; margin: 0; width: 10px; height: 10px; pointer-events: none; }
 .accordion-header { padding-right: 1rem; }
+
+/* Accordeon propre, une seule definition */
+.accordion { position: relative; z-index: 10; }
+.accordion-header { position: relative; z-index: 3; width: 100%; min-height: 64px; padding-right: 1rem; cursor: pointer; }
+.accordion-header h3, .accordion-header .icon { pointer-events: none; }
