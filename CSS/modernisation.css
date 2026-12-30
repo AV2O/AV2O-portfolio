@@ -1451,3 +1451,6 @@ main > section.section-jeu { width: min(900px, 100%); }
 
 /* Contact noir brillant */
 .contact-form, .contact-info { background:linear-gradient(145deg, rgba(10,18,28,.88), rgba(0,0,0,.72)); }
+.form-rgpd label { display:flex; gap:10px; align-items:flex-start; font-size:.9rem; line-height:1.5; cursor:pointer; }
+.form-rgpd input { width:18px; height:18px; margin-top:2px; accent-color:#00d4ff; flex:0 0 auto; }
+.form-rgpd a { color:#00d4ff; }
