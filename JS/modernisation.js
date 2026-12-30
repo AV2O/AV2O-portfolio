@@ -444,3 +444,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { passive: true });
   entree();
 });
+
+/* Nettoyage anti-flou : rien ne reste flou dans le viewport, meme en scroll rapide */
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = [...document.querySelectorAll("main > section")];
+  const nettoyer = () => {
+    sections.forEach((section) => {
+      const zone = section.getBoundingClientRect();
+      const visible = zone.bottom > 140 && zone.top < window.innerHeight - 80;
+      if (visible && zone.top < window.innerHeight * 0.55) {
+        section.style.filter = "";
+        section.style.opacity = "";
+        if (!section.classList.contains("section-zoom-voile")) section.style.transform = "";
+      }
+    });
+  };
+  let minuteur;
+  window.addEventListener("scroll", () => {
+    clearTimeout(minuteur);
+    minuteur = setTimeout(nettoyer, 90);
+  }, { passive: true });
+  setInterval(nettoyer, 700);
+});
