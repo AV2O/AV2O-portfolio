@@ -1355,3 +1355,8 @@ main, main > section { max-width: 100%; }
 #foot { width: 100% !important; margin-left: 0 !important; }
 .gallery-grid, .accordion, .accordion-content, .cards, .skills-container, main > section { overflow-x: clip !important; }
 .gallery-grid::-webkit-scrollbar, .accordion-content::-webkit-scrollbar, .skills-container::-webkit-scrollbar { display: none; }
+
+/* Recentrage de toutes les sections */
+main { max-width: 1200px; margin-left: auto; margin-right: auto; }
+main > section { width: 100%; margin-left: auto; margin-right: auto; }
+main > section.section-jeu { width: min(900px, 100%); }
