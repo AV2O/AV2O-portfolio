@@ -313,8 +313,8 @@ document.addEventListener("DOMContentLoaded", () => {
 /* Details premium legers, sans librairie */
 document.addEventListener("DOMContentLoaded", () => {
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sections = document.querySelectorAll("main section:not(.hero)");
-  sections.forEach((element) => element.classList.add("reveal-premium"));
+  const sections = document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) h3, main section:not(.hero) p, main section:not(.hero) .carte-projet, main section:not(.hero) .offre-carte, main section:not(.hero) .competence-carte, main section:not(.hero) img:not(.tourniquet-carte img)");
+  sections.forEach((element, index) => { element.classList.add("reveal-premium"); element.style.transitionDelay = ((index % 4) * 90) + "ms"; });
   if (reduit || !("IntersectionObserver" in window)) {
     sections.forEach((element) => element.classList.add("visible"));
   } else {
