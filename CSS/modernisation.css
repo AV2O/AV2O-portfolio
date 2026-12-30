@@ -1285,3 +1285,12 @@ main > section::before { content: none !important; display: none !important; }
     rgba(0,60,90,.95) 0%, rgba(0,110,160,.95) 35%,
     #00bfff 70%, #bffbff 92%, rgba(0,60,90,.95) 100%);
 }
+
+/* Anneau plus fin et lumineux, fin plus douce */
+.profile-pic {
+  padding: 2.5px;
+  background: conic-gradient(from var(--anneau-angle),
+    rgba(0,90,130,.85) 0%, rgba(0,170,230,.95) 45%,
+    #7ee9ff 78%, #e6feff 90%, rgba(0,90,130,.85) 100%);
+  box-shadow: 0 0 34px rgba(0,212,255,.55);
+}
