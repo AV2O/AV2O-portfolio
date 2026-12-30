@@ -391,3 +391,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+/* La section du dessous pousse celle du dessus vers le haut */
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = [...document.querySelectorAll("main > section")];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let ticking = false;
+  const pousser = () => {
+    sections.forEach((section, index) => {
+      const suivante = sections[index + 1];
+      if (!suivante || section.classList.contains("section-zoom-voile")) return;
+      const hautSuivante = suivante.getBoundingClientRect().top;
+      const hauteur = window.innerHeight;
+      const progression = Math.min(Math.max((hauteur - hautSuivante) / hauteur, 0), 1);
+      section.style.transform = progression > 0
+        ? `translateY(${-progression * 90}px) scale(${1 - progression * 0.035})`
+        : "";
+      section.style.opacity = progression > 0 ? String(1 - progression * 0.25) : "";
+    });
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(pousser); }
+  }, { passive: true });
+  pousser();
+});
