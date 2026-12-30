@@ -375,3 +375,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { passive: true });
   document.addEventListener("mouseleave", () => document.body.classList.remove("ombre-bleue-active"));
 });
+
+/* Voile flou + zoom leger sur la section survolee, tout le main, PC uniquement */
+document.addEventListener("DOMContentLoaded", () => {
+  const pc = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
+  if (!pc.matches) return;
+  document.querySelectorAll("main > section:not(.hero)").forEach((section) => {
+    section.addEventListener("mouseenter", () => {
+      section.classList.add("section-zoom-voile");
+      document.body.classList.add("voile-main-actif");
+    });
+    section.addEventListener("mouseleave", () => {
+      section.classList.remove("section-zoom-voile");
+      document.body.classList.remove("voile-main-actif");
+    });
+  });
+});
