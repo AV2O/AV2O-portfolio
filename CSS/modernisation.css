@@ -1459,3 +1459,6 @@ main > section.section-jeu { width: min(900px, 100%); }
 .form-rgpd a { display:inline; padding:0; margin:0; background:none; border:none; }
 .form-rgpd label { line-height:1.6 !important; }
 .form-rgpd label span, .form-rgpd a { line-height:1.6 !important; letter-spacing:normal !important; }
+.form-rgpd { width:100%; }
+.form-rgpd label { width:100%; }
+.form-rgpd label span { flex:1 1 auto; min-width:0; width:auto; max-width:none; }
