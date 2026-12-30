@@ -485,7 +485,8 @@ document.addEventListener("DOMContentLoaded", () => {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
         p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('visible'); });
-        obs.disconnect();
+      } else {
+        p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.remove('visible'); });
       }
     });
   }, { threshold: 0.25 });
