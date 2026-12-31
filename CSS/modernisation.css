@@ -1469,3 +1469,7 @@ main > section.section-jeu { width: min(900px, 100%); }
 .form-rgpd input { margin-top:3px !important; }
 .form-rgpd input { margin-top:8px !important; }
 .form-rgpd input { width:14px !important; height:14px !important; margin-top:6px !important; }
+
+.project-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.project-links a{color:#00d4ff;border:1px solid rgba(0,212,255,.55);border-radius:999px;padding:7px 16px;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
+.project-links a:hover{background:#00d4ff;color:#001018}
