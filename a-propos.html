@@ -3,7 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mon Cv En Ligne</title>
+    <title>À propos — AV2O &amp; Cie, développeur web à Caen</title>
+    <meta
+      name="description"
+      content="Parcours et reconversion d'Aboubakar Diomande (AV2O &amp; Cie), développeur web full-stack à Caen : formation EEDN, passion du développement et ambitions."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://av2o-portfolio.netlify.app/a-propos.html" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="AV2O &amp; Cie" />
+    <meta property="og:title" content="À propos — AV2O &amp; Cie, développeur web à Caen" />
+    <meta
+      property="og:description"
+      content="Parcours, reconversion et ambitions d'Aboubakar Diomande, développeur web full-stack à Caen."
+    />
+    <meta property="og:url" content="https://av2o-portfolio.netlify.app/a-propos.html" />
+    <meta property="og:image" content="https://av2o-portfolio.netlify.app/assets/favicon.svg" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="CSS/a-propos.css" />
@@ -20,34 +36,42 @@
   </head>
 
   <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
     <header>
-      <nav class="navbar">
-        <section class="name">
-          <h1 class="brand-logo"><img src="assets/logo-av2o-header.svg" alt="AV2O &amp; Cie — Développeur Web" /></h1>
-        </section>
-        <div class="nav-menu">
-          <a href="#">Compétences</a>
-          <a href="#">Expériences</a>
-          <a href="#">Formation</a>
-          <a href="#">Projets</a>
-          <a href="#">Contact</a>
-          <a href="a-propos.html">A propos</a>
+      <nav class="navbar" aria-label="Navigation principale">
+        <div class="name">
+          <p class="brand-logo"><a href="index.html" aria-label="AV2O &amp; Cie — retour à l’accueil"><img src="assets/logo-av2o-header.svg" alt="" width="1000" height="383" /></a></p>
         </div>
-        <div class="burger" id="burger">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <div class="nav-menu" id="nav-menu">
+          <a href="index.html#qui-suis-je">Qui suis-je ?</a>
+          <a href="index.html#mes-competences">Compétences</a>
+          <a href="index.html#projets">Projets</a>
+          <a href="index.html#galerie">Galerie</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="a-propos.html" aria-current="page">À propos</a>
         </div>
+        <button
+          type="button"
+          class="burger"
+          id="burger"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Ouvrir le menu"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
       </nav>
     </header>
-    <main class="a-propos">
+    <main class="a-propos" id="contenu" tabindex="-1">
       <!-- Ajout de la classe 'biographie' pour lier le CSS3 -->
       <section class="biographie">
-        <h2>À propos de moi</h2>
+        <h1>À propos de moi</h1>
 
         <!-- ================= PARTIE 1 : MON PARCOURS ================= -->
         <article class="bio-bloc">
-          <h3>Mon Parcours & Reconversion</h3>
+          <h2>Mon Parcours &amp; Reconversion</h2>
 
           <p>
             Chaque parcours possède un élément déclencheur, un instant précis où
@@ -76,7 +100,7 @@
 
         <!-- ================= PARTIE 2 : LA PASSION ================= -->
         <article class="bio-bloc">
-          <h3>Ma Passion pour le Dev & Mes Ambitions</h3>
+          <h2>Ma Passion pour le Dev &amp; Mes Ambitions</h2>
 
           <p>
             Partir de zéro dans un domaine aussi vaste que la programmation est
@@ -119,24 +143,24 @@
         N'hésitez pas à me contacter pour discuter de vos projets ou
         opportunités de collaboration.
       </p>
-      <article>
-        <article class="donnees">
+      <div>
+        <div class="donnees">
           <p>Localisation : Caen, Normandie, France</p>
-          <p>Contact : via le formulaire de la page d'accueil</p>
-        </article>
-        <nav class="nav-footer">
-          <a href="#">LinkedIn</a>
-          <a href="#">GitHub</a>
-          <a href="#">Instagram</a>
-          <a href="#">Portfolio</a>
+          <p>Contact : via le <a href="index.html#contact">formulaire de la page d’accueil</a></p>
+        </div>
+        <nav class="nav-footer" aria-label="Navigation du pied de page">
+          <a href="https://www.linkedin.com/in/aboubakar-diomande-3740ab3a4/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvelle fenêtre)">LinkedIn</a>
+          <a href="https://github.com/AV2O" target="_blank" rel="noopener noreferrer" aria-label="GitHub (nouvelle fenêtre)">GitHub</a>
+          <a href="https://www.instagram.com/abou1.13/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (nouvelle fenêtre)">Instagram</a>
+          <a href="index.html">Portfolio</a>
         </nav>
-      </article>
-      <article>
-        <p>&copy DIOMANDE Aboubakar, 2026, Tous droit réservés.</p>
-      </article>
+      </div>
+      <div>
+        <p>&copy; DIOMANDE Aboubakar, 2026, tous droits réservés.</p>
+      </div>
     </footer>
 
-    <div class="cursor"></div>
-    <div class="cursor-trail"></div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-trail" aria-hidden="true"></div>
   </body>
 </html>

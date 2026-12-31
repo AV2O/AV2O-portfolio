@@ -1473,3 +1473,325 @@ main > section.section-jeu { width: min(900px, 100%); }
 .project-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .project-links a{color:#00d4ff;border:1px solid rgba(0,212,255,.55);border-radius:999px;padding:7px 16px;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
 .project-links a:hover{background:#00d4ff;color:#001018}
+
+/* ==========================================================================
+   ACCESSIBILITÉ / QUALITÉ (audit du 31 décembre 2026)
+   Bloc final : il prime sur les définitions précédentes, sans changer
+   l'identité noir/cyan ni les éléments validés (zoom carrousel, accordéon,
+   footer, séparateur bas de section, anneau Qui suis-je, curseur bleu,
+   jeu centré, tourniquet).
+   ========================================================================== */
+
+/* Textes lisibles : la racine est à 62,5 % (1rem = 10px), les anciennes
+   valeurs donnaient 8,5 à 14px. On remonte les tailles de texte, pas la
+   mise en page. */
+:root {
+  --fs-h3: clamp(1.7rem, 2vw + 1.4rem, 2.2rem);
+  --fs-h4: clamp(1.4rem, 1vw + 1.25rem, 1.6rem);
+  --fs-body: clamp(1.5rem, 0.5vw + 1.35rem, 1.7rem);
+  --fs-small: clamp(1.2rem, 0.3vw + 1.1rem, 1.35rem);
+}
+
+/* Contraste : voile plus sombre sur la photo de fond, le texte blanc/cyan
+   reste lisible partout (cyan sur noir : 11,9:1). */
+body {
+  background-image:
+    linear-gradient(rgba(5, 8, 10, 0.68), rgba(5, 8, 10, 0.68)),
+    url("../img/background-body.png");
+}
+@media (hover: none) {
+  body { background-attachment: scroll; }
+}
+
+/* Neutralise la règle globale « span » de layout.css (barre cyan 70x2px)
+   qui déformait les spans sans style dédié (HUD du jeu, réseaux sociaux).
+   Les spans décoratifs gardent leurs classes propres. */
+span {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+}
+.burger .bar { display: block; width: 25px; height: 2px; background-color: var(--titre1); }
+.ecran-barre-mac .point-mac { display: block; width: 12px; height: 12px; }
+.jeu-fond .jeu-pastille { display: block; width: 10px; height: 10px; margin: 0; }
+.accordion-header .icon { display: block; width: 10px; height: 10px; background: none; }
+.hero-badge { display: none; }
+@media (min-width: 768px) { .hero-badge { display: inline-block; } }
+.requis { color: var(--titre1); font-weight: 700; }
+
+/* Lien d'évitement : visible uniquement au focus clavier */
+.lien-evitement {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 0 0 10px 10px;
+  background: var(--titre1);
+  color: #001018;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.lien-evitement::after { content: none; }
+.lien-evitement:focus-visible { top: 0; }
+
+/* Focus clavier visible partout (liens, boutons, champs) */
+:focus-visible {
+  outline: 3px solid var(--titre1);
+  outline-offset: 3px;
+}
+a:focus-visible::after { width: 100%; }
+.social-link::after,
+.nav-footer a::after,
+.project-links a::after,
+.btn-hero::after,
+.brand-logo a::after { content: none; }
+main:focus { outline: none; }
+
+/* Ancres : les titres ne passent plus sous le header sticky de 120px */
+html { scroll-padding-top: 140px; }
+main section[id] { scroll-margin-top: 140px; }
+
+/* Curseur bleu validé : point natif masqué uniquement là où le point bleu
+   existe (souris fine) ; curseur normal au tactile et dans les champs. */
+body, p, a { cursor: auto; }
+@media (hover: hover) and (pointer: fine) {
+  body, p, a { cursor: none; }
+  .contact-form input, .contact-form textarea { cursor: text; }
+  .contact-form input[type="checkbox"], button, .burger { cursor: pointer; }
+}
+
+/* Burger : vrai bouton, zone tactile 48px, barres inchangées */
+.burger {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 12px;
+  background: none;
+  border: none;
+  align-items: center;
+}
+@media (min-width: 1024px) { .burger { display: none; } }
+.nav-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px;
+}
+
+/* Titre héros en h2 : même rendu qu'avant, sans soulignement de h2 */
+.hero-titre {
+  text-decoration: none;
+  text-align: inherit;
+  margin: 0;
+}
+main > section.hero h2 { margin-bottom: 0; }
+
+/* Points du carrousel : point visuel inchangé, zone tactile 48px */
+.ecran-pied { gap: 0.7rem; padding: 0 0 0.4rem; }
+.ecran-nav-point {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+}
+.ecran-nav-point::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%);
+  transition: all 0.35s ease;
+}
+.ecran-nav-point.point-actif { width: 48px; background: transparent; box-shadow: none; }
+.ecran-nav-point.point-actif::before {
+  width: 24px;
+  background: var(--titre1);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.7);
+}
+
+/* Boutons : 48px minimum, contraste du bouton d'envoi corrigé
+   (blanc sur cyan = 1,8:1, texte foncé sur cyan = 10,9:1, comme le héros) */
+.btn-hero, .btn-jeu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+.btn-submit {
+  min-height: 48px;
+  color: #001018;
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 1.45rem;
+}
+
+/* Accordéon : titre en span (valide dans un bouton), panneau fermé retiré
+   de l'arbre d'accessibilité sans toucher au JS validé */
+.accordion-header .accordion-titre {
+  font-size: 1.7rem;
+  color: var(--texte);
+  margin: 0;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+@media (min-width: 768px) {
+  .accordion-header .accordion-titre { font-size: var(--fs-h3); }
+}
+.accordion-header:hover .accordion-titre { color: var(--titre1); }
+.accordion-content {
+  visibility: hidden;
+  transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.6s;
+}
+.accordion-item.active .accordion-content {
+  visibility: visible;
+  transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+}
+
+/* Formulaire : champs 48px, texte 16px (pas de zoom iOS), focus net */
+.contact-form input, .contact-form textarea {
+  min-height: 48px;
+  font-size: 1.6rem;
+}
+.contact-form textarea { min-height: 120px; }
+.contact-form input:focus, .contact-form textarea:focus {
+  outline: 3px solid var(--titre1);
+  outline-offset: 2px;
+}
+.contact-info h3 { font-size: 1.9rem; }
+.form-rgpd {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+.form-rgpd input[type="checkbox"] {
+  width: 24px !important;
+  height: 24px !important;
+  min-height: 24px;
+  margin-top: 4px !important;
+  flex: 0 0 auto;
+  accent-color: #00d4ff;
+}
+.form-rgpd > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: var(--texte);
+}
+.form-rgpd label {
+  display: inline;
+  font-size: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.form-rgpd a { color: #00d4ff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Galerie / jeu : petits textes remontés à taille lisible */
+.tourniquet-devant figcaption { font-size: 1.35rem; }
+.tourniquet-aide { font-size: 1.35rem; }
+.tourniquet-dos-nom { font-size: 1.6rem; }
+.tourniquet-dos-sous { font-size: 1.05rem; }
+.jeu-hud { font-size: 1.35rem; }
+.jeu-hud strong { font-size: 1.6rem; }
+.jeu-cible:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; }
+
+/* Footer : textes lisibles et zones tactiles 48px, rendu segmenté inchangé */
+#foot h3 { font-size: 1.3rem; }
+.social-link, .nav-footer a {
+  min-height: 48px;
+  padding: 12px 18px;
+  font-size: 1.4rem;
+}
+.social-link span { display: inline; width: auto; height: auto; }
+.footer-legal { font-size: 1.3rem; color: rgba(255, 255, 255, 0.78); }
+.footer-legal p { font-size: 1.3rem; }
+.legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 8px;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+.legal-links a:hover { color: #00d4ff; }
+
+/* Page À propos : h1 de page au même rendu que l'ancien h2 */
+.biographie h1 {
+  font-size: var(--fs-h2);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 10px;
+  margin-top: 3rem;
+  margin-bottom: 90px;
+}
+@media (max-width: 767px) { .biographie h1 { margin-bottom: 56px; } }
+.brand-logo a { display: inline-block; line-height: 0; }
+.brand-logo a:hover { transform: none; }
+#foot .nav-footer a { font-size: 1.4rem; }
+
+/* Pages légales : texte lisible, retour accueil tactile */
+.page-legale p { font-size: 1.65rem; }
+.page-legale > a, .page-legale > p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 6px;
+  font-size: 1.6rem;
+}
+.page-legale a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Sélection de texte aux couleurs du site */
+::selection { background: var(--titre1); color: #001018; }
+
+/* Mouvement réduit : pas de défilement doux ni de transitions du menu */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nav-menu, .burger .bar, .ecran-nav-point::before { transition: none; }
+}
+
+/* Niveaux de titres corrigés, rendu identique : tuiles compétences en h3,
+   blocs biographie en h2 */
+.barre h3 {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-align: center;
+  color: var(--titre1);
+}
+.bio-bloc h2 {
+  font-size: 1.8rem;
+  color: var(--texte);
+  text-decoration: none;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+@media (min-width: 768px) { .bio-bloc h2 { font-size: 2.2rem; } }
+@media (min-width: 1024px) {
+  .bio-bloc h2 {
+    font-size: 2.5rem;
+    border-bottom: 1px dashed rgba(0, 212, 255, 0.3);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+  }
+}

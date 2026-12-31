@@ -481,6 +481,10 @@ document.addEventListener("DOMContentLoaded", () => {
     p.appendChild(s);
     p.appendChild(document.createTextNode(' '));
   });
+  if (!("IntersectionObserver" in window)) {
+    p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('visible'); });
+    return;
+  }
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {

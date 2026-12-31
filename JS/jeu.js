@@ -12,7 +12,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!zone || !cible || !bouton) return;
 
   let score = 0, combo = 0, temps = 30, minuteur = null, enJeu = false;
-  let record = Number(localStorage.getItem("av2o-jeu-record") || 0);
+  // localStorage peut être bloqué (navigation privée stricte) : jamais d'erreur console
+  const lireRecord = () => {
+    try { return Number(localStorage.getItem("av2o-jeu-record") || 0); }
+    catch (e) { return 0; }
+  };
+  const ecrireRecord = (valeur) => {
+    try { localStorage.setItem("av2o-jeu-record", valeur); } catch (e) { /* record non conservé */ }
+  };
+  let record = lireRecord();
   recordEl.textContent = record;
 
   function placer() {
@@ -35,13 +43,14 @@ document.addEventListener("DOMContentLoaded", () => {
     cible.hidden = true;
     if (score > record) {
       record = score;
-      localStorage.setItem("av2o-jeu-record", record);
+      ecrireRecord(record);
       recordEl.textContent = record;
     }
     message.textContent = "Temps écoulé ! Score : " + score;
     detail.textContent = score >= record && score > 0 ? "Nouveau record, bravo !" : "Record à battre : " + record + " couronnes.";
     bouton.textContent = "Rejouer";
     overlay.hidden = false;
+    bouton.focus({ preventScroll: true });
   }
 
   function demarrer() {
@@ -52,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     overlay.hidden = true;
     cible.hidden = false;
     placer();
+    cible.focus({ preventScroll: true });
     clearInterval(minuteur);
     minuteur = setInterval(() => {
       temps -= 1;
@@ -60,13 +70,27 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   }
 
-  cible.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
+  let dernierPointer = 0;
+  const attraper = () => {
     if (!enJeu) return;
     combo += 1;
     score += combo % 5 === 0 ? 3 : 1;
     scoreEl.textContent = score;
     placer();
+  };
+
+  cible.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    dernierPointer = Date.now();
+    attraper();
+  });
+
+  // Clavier : Entrée/Espace sur la cible déclenchent un click, pas un
+  // pointerdown. On ignore le click qui suit un vrai pointerdown pour
+  // ne pas compter deux fois le même attrapage.
+  cible.addEventListener("click", () => {
+    if (Date.now() - dernierPointer < 500) return;
+    attraper();
   });
 
   zone.addEventListener("pointerdown", (e) => {
