@@ -514,22 +514,23 @@ document.addEventListener("DOMContentLoaded", () => {
   var minuteurFleche = null;
   var zoomAuto = false;
 
+  var fermer = document.createElement('button');
+  fermer.type = 'button';
+  fermer.className = 'fermer-presentation';
+  fermer.textContent = '✕';
+  fermer.setAttribute('aria-label', 'Fermer la présentation');
+  zone.appendChild(fermer);
   function appliquerZoom() {
-    if (reduit) return;
-    var cadre = zone.getBoundingClientRect();
-    var largeurMax = Math.min(1200, window.innerWidth - 40);
-    var hauteurMax = window.innerHeight - 120 - 40;
-    var echelle = Math.max(1, Math.min(largeurMax / cadre.width, hauteurMax / cadre.height));
-    zone.style.setProperty('--carrousel-zoom-echelle', echelle);
-    zone.style.setProperty('--carrousel-zoom-x', (window.innerWidth / 2 - (cadre.left + cadre.width / 2)).toFixed(2) + 'px');
-    zone.style.setProperty('--carrousel-zoom-y', (120 + (window.innerHeight - 120) / 2 - (cadre.top + cadre.height / 2)).toFixed(2) + 'px');
-    document.body.classList.add('carrousel-zoom-actif');
+    document.body.classList.add('presentation-captainhook-active');
+    zone.classList.add('presentation-agrandie');
     zoomAuto = true;
+    zone.focus({ preventScroll: true });
   }
   function relacherZoom() {
     if (!zoomAuto) return;
     zoomAuto = false;
-    document.body.classList.remove('carrousel-zoom-actif');
+    document.body.classList.remove('presentation-captainhook-active');
+    zone.classList.remove('presentation-agrandie');
     fleche.classList.remove('visible');
     clearTimeout(minuteurFleche);
   }
@@ -557,6 +558,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, reduit ? 50 : 750);
   }
+  fermer.addEventListener('click', function(){ relacherZoom(); lien.focus(); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && zoomAuto) { relacherZoom(); lien.focus(); }
+  });
   lien.addEventListener('click', function (e) {
     e.preventDefault();
     montrer(0, true);
