@@ -508,7 +508,7 @@ document.addEventListener("DOMContentLoaded", () => {
   var fleche = document.createElement('button');
   fleche.type = 'button';
   fleche.className = 'fleche-demo-mobile';
-  fleche.textContent = 'Version mobile →';
+  fleche.textContent = 'Version mobile';
   fleche.setAttribute('aria-label', 'Voir la même présentation CaptainHook en version mobile');
   zone.appendChild(fleche);
   var minuteurFleche = null;
@@ -565,13 +565,13 @@ document.addEventListener("DOMContentLoaded", () => {
   lien.addEventListener('click', function (e) {
     e.preventDefault();
     versionMobile = false;
-    fleche.textContent = 'Version mobile \u2192';
+    fleche.textContent = 'Version mobile';
     montrer(0, true);
   });
   var versionMobile = false;
   fleche.addEventListener('click', function () {
     versionMobile = !versionMobile;
-    fleche.textContent = versionMobile ? 'Version ordi \u2190' : 'Version mobile \u2192';
+    fleche.textContent = versionMobile ? 'Version ordi' : 'Version mobile';
     fleche.setAttribute('aria-label', versionMobile ? 'Revenir \u00e0 la pr\u00e9sentation CaptainHook en version ordi' : 'Voir la m\u00eame pr\u00e9sentation CaptainHook en version mobile');
     montrer(versionMobile ? 1 : 0, false);
   });
