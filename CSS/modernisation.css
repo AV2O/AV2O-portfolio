@@ -1804,3 +1804,26 @@ main > section.hero h2 { margin-bottom: 0; }
 .hero-ecran-zone{position:relative}
 @media(max-width:767px){.fleche-demo-mobile{right:10px;bottom:44px;padding:10px 16px;font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){.fleche-demo-mobile{transition:none}}
+
+/* ===== Carrousel : description sous la vidéo, section agrandie =====
+   La légende n'est plus par-dessus l'image : chaque slide est une
+   colonne vidéo + description, la zone d'affichage est plus haute
+   et plus large pour que rien ne soit écrasé ni masqué. */
+.hero-ecran-zone{--legende-h:78px;max-width:600px}
+.ecran-affichage{aspect-ratio:16/11}
+.ecran-slide{display:flex;flex-direction:column}
+.ecran-slide img,.ecran-slide .ecran-video{flex:1 1 auto;min-height:0;height:auto}
+.ecran-legende{position:static;flex:0 0 var(--legende-h);height:var(--legende-h);box-sizing:border-box;padding:12px 18px;background:#050505;border-top:1px solid rgba(0,212,255,.25);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.ecran-legende h3{margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecran-legende p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fleche-demo-mobile{bottom:calc(var(--legende-h) + 58px)}
+@media(min-width:768px){.hero-ecran-zone{max-width:700px}}
+@media(min-width:1024px){
+  .hero{max-width:1280px;gap:4rem}
+  .hero-ecran-zone{max-width:680px}
+}
+@media(max-width:767px){
+  .hero-ecran-zone{--legende-h:72px}
+  .ecran-legende{padding:10px 14px}
+  .fleche-demo-mobile{bottom:calc(var(--legende-h) + 50px)}
+}
