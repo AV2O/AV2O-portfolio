@@ -1795,3 +1795,12 @@ main > section.hero h2 { margin-bottom: 0; }
     display: inline-block;
   }
 }
+
+/* Flèche vers la démo mobile CaptainHook (après 3 s de visionnage) */
+.fleche-demo-mobile{position:absolute;right:18px;bottom:52px;z-index:5;display:inline-flex;align-items:center;gap:8px;background:#00d4ff;color:#001018;border:none;border-radius:999px;padding:12px 20px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,212,255,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .4s,transform .4s}
+.fleche-demo-mobile.visible{opacity:1;transform:none;pointer-events:auto}
+.fleche-demo-mobile:hover{background:#fff}
+.fleche-demo-mobile:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-ecran-zone{position:relative}
+@media(max-width:767px){.fleche-demo-mobile{right:10px;bottom:44px;padding:10px 16px;font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.fleche-demo-mobile{transition:none}}

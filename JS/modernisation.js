@@ -497,3 +497,72 @@ document.addEventListener("DOMContentLoaded", () => {
   obs.observe(p);
 })();
 
+
+/* ===== Ancre CaptainHook : présentation carrousel + zoom auto libérable ===== */
+(function () {
+  var lien = document.getElementById('lien-demo-captainhook');
+  var zone = document.getElementById('presentation-captainhook');
+  if (!lien || !zone) return;
+  var points = zone.querySelectorAll('.ecran-nav-point');
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fleche = document.createElement('button');
+  fleche.type = 'button';
+  fleche.className = 'fleche-demo-mobile';
+  fleche.textContent = 'Version mobile →';
+  fleche.setAttribute('aria-label', 'Voir la même présentation CaptainHook en version mobile');
+  zone.appendChild(fleche);
+  var minuteurFleche = null;
+  var zoomAuto = false;
+
+  function appliquerZoom() {
+    if (reduit) return;
+    var cadre = zone.getBoundingClientRect();
+    var largeurMax = Math.min(1200, window.innerWidth - 40);
+    var hauteurMax = window.innerHeight - 120 - 40;
+    var echelle = Math.max(1, Math.min(largeurMax / cadre.width, hauteurMax / cadre.height));
+    zone.style.setProperty('--carrousel-zoom-echelle', echelle);
+    zone.style.setProperty('--carrousel-zoom-x', (window.innerWidth / 2 - (cadre.left + cadre.width / 2)).toFixed(2) + 'px');
+    zone.style.setProperty('--carrousel-zoom-y', (120 + (window.innerHeight - 120) / 2 - (cadre.top + cadre.height / 2)).toFixed(2) + 'px');
+    document.body.classList.add('carrousel-zoom-actif');
+    zoomAuto = true;
+  }
+  function relacherZoom() {
+    if (!zoomAuto) return;
+    zoomAuto = false;
+    document.body.classList.remove('carrousel-zoom-actif');
+    fleche.classList.remove('visible');
+    clearTimeout(minuteurFleche);
+  }
+  // Liberté totale : tout scroll ou interaction relâche le zoom auto.
+  ['wheel', 'touchmove'].forEach(function (ev) {
+    window.addEventListener(ev, relacherZoom, { passive: true });
+  });
+  window.addEventListener('keydown', function (e) {
+    if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key) !== -1) relacherZoom();
+  });
+  document.addEventListener('click', function (e) {
+    if (zoomAuto && !zone.contains(e.target)) relacherZoom();
+  });
+
+  function montrer(index, avecFleche) {
+    if (points[index]) points[index].click();
+    zone.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () {
+      appliquerZoom();
+      if (avecFleche) {
+        clearTimeout(minuteurFleche);
+        minuteurFleche = setTimeout(function () {
+          if (zoomAuto || reduit) fleche.classList.add('visible');
+        }, 3000);
+      }
+    }, reduit ? 50 : 750);
+  }
+  lien.addEventListener('click', function (e) {
+    e.preventDefault();
+    montrer(0, true);
+  });
+  fleche.addEventListener('click', function () {
+    fleche.classList.remove('visible');
+    montrer(1, false);
+  });
+})();

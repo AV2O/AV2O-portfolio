@@ -24,10 +24,10 @@
     <link rel="apple-touch-icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="CSS/styles.css" />
     <link rel="stylesheet" href="CSS/layout.css" />
-    <link rel="stylesheet" href="CSS/modernisation.css" />
+    <link rel="stylesheet" href="CSS/modernisation.css?v=20261231" />
     <script src="JS/script.js" defer></script>
     <script src="JS/competence.js" defer></script>
-    <script src="JS/modernisation.js" defer></script>
+    <script src="JS/modernisation.js?v=20261231" defer></script>
     <script src="JS/jeu.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -91,7 +91,7 @@
         </div>
 
         <div
-          class="hero-ecran-zone"
+          id="presentation-captainhook" class="hero-ecran-zone" tabindex="-1"
           role="group"
           aria-roledescription="carrousel"
           aria-label="Aperçu des projets"
@@ -658,6 +658,9 @@
                     Application dynamique pour un coiffeur de dreadlocks
                     (dashboard client et admin, messagerie, notifications,
                     gestion des créneaux, réservation dynamique ...)
+                  </p>
+                  <p class="project-links">
+                    <a id="lien-demo-captainhook" href="#presentation-captainhook" aria-label="Voir la présentation vidéo de CaptainHook dans le carrousel">Voir la présentation</a>
                   </p>
                 </article>
               </li>
