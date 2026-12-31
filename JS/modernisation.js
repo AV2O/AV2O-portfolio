@@ -120,46 +120,61 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(voile);
     const sourisFine = window.matchMedia("(hover: hover) and (pointer: fine)");
     if (zoneEcran) {
+      let zoomRects = null;
+      const desactiverZoom = () => {
+        zoomRects = null;
+        document.body.classList.remove("carrousel-zoom-actif");
+      };
       zoneEcran.addEventListener("mouseenter", () => {
         survolOuFocus = true;
         arreterCarrousel();
-        if (sourisFine.matches) {
-          // Facteur de zoom : tenir dans le viewport hors header (120px),
-          // 55px en haut et en bas, sans dépasser 1200px de large.
+        if (sourisFine.matches && !document.body.classList.contains("presentation-captainhook-active")) {
           const cadre = zoneEcran.getBoundingClientRect();
-          const largeurMax = Math.min(1200, window.innerWidth - 110);
-          const hauteurMax = window.innerHeight - 120 - 110;
-          const echelle = Math.max(
-            1,
-            Math.min(largeurMax / cadre.width, hauteurMax / cadre.height)
-          );
-          // Centrage exact : décalage entre le centre du carrousel et
-          // le centre du viewport hors header (120px). La translation
-          // n'est pas multipliée par le scale (elle est appliquée
-          // avant dans le transform CSS, origine au centre), donc le
-          // centre zoomé tombe pile au centre de l'écran.
+          const largeurMax = Math.min(1100, window.innerWidth - 80);
+          const hauteurMax = window.innerHeight - 120 - 80;
+          const echelle = Math.max(1, Math.min(largeurMax / cadre.width, hauteurMax / cadre.height));
           const centreEcranX = window.innerWidth / 2;
           const centreEcranY = 120 + (window.innerHeight - 120) / 2;
           const decalageX = centreEcranX - (cadre.left + cadre.width / 2);
           const decalageY = centreEcranY - (cadre.top + cadre.height / 2);
           zoneEcran.style.setProperty("--carrousel-zoom-echelle", echelle);
-          zoneEcran.style.setProperty(
-            "--carrousel-zoom-x",
-            decalageX.toFixed(2) + "px"
-          );
-          zoneEcran.style.setProperty(
-            "--carrousel-zoom-y",
-            decalageY.toFixed(2) + "px"
-          );
+          zoneEcran.style.setProperty("--carrousel-zoom-x", decalageX.toFixed(2) + "px");
+          zoneEcran.style.setProperty("--carrousel-zoom-y", decalageY.toFixed(2) + "px");
+          // Anti-clignotement : le zoom déplace l'élément sous le curseur,
+          // mouseleave ne doit pas couper. On garde le zoom tant que le
+          // pointeur reste dans l'union zone d'origine + zone zoomée.
+          zoomRects = [
+            { left: cadre.left, right: cadre.right, top: cadre.top, bottom: cadre.bottom },
+            {
+              left: centreEcranX - (cadre.width * echelle) / 2,
+              right: centreEcranX + (cadre.width * echelle) / 2,
+              top: centreEcranY - (cadre.height * echelle) / 2,
+              bottom: centreEcranY + (cadre.height * echelle) / 2,
+            },
+          ];
           document.body.classList.add("carrousel-zoom-actif");
           const ecranZoom = zoneEcran.querySelector(".ecran-pc");
           if (ecranZoom) ecranZoom.style.transform = "";
         }
         gererVideo();
       });
+      document.addEventListener("mousemove", (e) => {
+        if (!zoomRects) return;
+        const marge = 24;
+        const dedans = zoomRects.some((r) =>
+          e.clientX >= r.left - marge && e.clientX <= r.right + marge &&
+          e.clientY >= r.top - marge && e.clientY <= r.bottom + marge);
+        if (!dedans) {
+          survolOuFocus = false;
+          desactiverZoom();
+          demarrerCarrousel();
+          gererVideo();
+        }
+      });
       zoneEcran.addEventListener("mouseleave", () => {
+        if (zoomRects) return; // géré par le suivi pointeur ci-dessus
         survolOuFocus = false;
-        document.body.classList.remove("carrousel-zoom-actif");
+        desactiverZoom();
         demarrerCarrousel();
         gererVideo();
       });
