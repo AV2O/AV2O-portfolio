@@ -1879,3 +1879,11 @@ body.presentation-captainhook-active .carrousel-voile{opacity:1!important;pointe
   opacity:1!important;pointer-events:auto!important;vertical-align:middle;
   margin:10px 20px 14px 12px;padding:10px 16px;font-size:.95rem;
 }
+
+/* Présentation : vidéo visible, pas de zone noire (correctif mobile) */
+.hero-ecran-zone.presentation-agrandie{max-height:100dvh;overflow-y:auto}
+.presentation-agrandie .ecran-affichage{aspect-ratio:auto;height:auto;overflow:visible}
+.presentation-agrandie .ecran-slide{display:none!important;position:relative!important;inset:auto!important}
+.presentation-agrandie .ecran-slide.slide-active{display:flex!important;flex-direction:column;opacity:1;visibility:visible;transform:none}
+.presentation-agrandie .ecran-video,.presentation-agrandie .ecran-slide img{width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100dvh - 210px);object-fit:contain;background:#000}
+.presentation-agrandie .ecran-legende{position:static!important;transform:none}
