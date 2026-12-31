@@ -1907,3 +1907,11 @@ body.presentation-captainhook-active .carrousel-voile{opacity:1!important;pointe
 .presentation-agrandie .fleche-demo-mobile:hover,
 .presentation-agrandie .fleche-demo-mobile:active{background:#00d4ff!important;color:#001018!important}
 .presentation-agrandie .fleche-demo-mobile:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Zoom carrousel stable : voile prioritaire sur le voile des sections,
+   légende entièrement visible (retour à la ligne, pas de coupe) */
+body.carrousel-zoom-actif .carrousel-voile{opacity:1!important;background:rgba(0,0,0,.55)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+.ecran-legende h3,.ecran-legende p{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.hero-ecran-zone{--legende-h:96px}
+@media(max-width:767px){.hero-ecran-zone{--legende-h:88px}}
+body.carrousel-zoom-actif .hero-ecran-zone{will-change:transform}
