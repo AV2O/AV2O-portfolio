@@ -564,10 +564,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   lien.addEventListener('click', function (e) {
     e.preventDefault();
+    versionMobile = false;
+    fleche.textContent = 'Version mobile \u2192';
     montrer(0, true);
   });
+  var versionMobile = false;
   fleche.addEventListener('click', function () {
-    fleche.classList.remove('visible');
-    montrer(1, false);
+    versionMobile = !versionMobile;
+    fleche.textContent = versionMobile ? 'Version ordi \u2190' : 'Version mobile \u2192';
+    fleche.setAttribute('aria-label', versionMobile ? 'Revenir \u00e0 la pr\u00e9sentation CaptainHook en version ordi' : 'Voir la m\u00eame pr\u00e9sentation CaptainHook en version mobile');
+    montrer(versionMobile ? 1 : 0, false);
   });
 })();
