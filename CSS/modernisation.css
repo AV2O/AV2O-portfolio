@@ -2065,3 +2065,6 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
 /* Carrousel agent IA : image entiere centree, mobile tablette desktop */
 .ecran-slide.slide-agent-ia>img.ecran-image-agent-ia{object-fit:contain;object-position:center;background:#050a10}
 .presentation-agrandie .ecran-slide.slide-agent-ia>img.ecran-image-agent-ia{object-fit:contain;object-position:center;background:#050a10}
+
+/* Galerie : images entieres visibles en plein, rien coupe (AV2O, CaptainHook, CityPulse, AlloCine) */
+.tourniquet-devant img.tourniquet-image-entiere{object-fit:contain;object-position:center;background:#050a10}
