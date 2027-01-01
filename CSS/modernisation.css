@@ -2024,3 +2024,24 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
   .tourniquet-scene{--tourniquet-rayon:260px;--tourniquet-carte:225px;height:390px}
   .tourniquet{height:285px}
 }
+
+/* Galerie remise comme avant : tourniquet valide, seuls les controles centres sont gardes */
+.gallery-section{overflow:visible;padding-inline:0}
+.tourniquet-scene{--tourniquet-rayon:205px;--tourniquet-carte:min(48vw,195px);height:360px;overflow:visible}
+.tourniquet{height:230px}
+.tourniquet-devant img{height:calc(100% - 42px);object-fit:cover;background:none}
+.tourniquet-devant figcaption{height:42px;padding:0;font-size:1.35rem;line-height:normal;white-space:normal}
+.tourniquet-dos{padding:1rem;gap:.55rem}
+.tourniquet-dos-logo{width:46%;max-width:110px}
+.tourniquet-dos-nom{font-size:1.6rem;line-height:normal}
+.tourniquet-dos-sous{font-size:1.05rem;letter-spacing:.32em;line-height:normal}
+.tourniquet-controles{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px;width:min(520px,100%);margin:8px auto 0;padding:0 8px;box-sizing:border-box}
+.tourniquet-aide{text-align:center;min-width:0}
+@media(min-width:768px){
+  .tourniquet-scene{--tourniquet-rayon:300px;--tourniquet-carte:240px;height:380px}
+  .tourniquet{height:280px}
+}
+@media(min-width:1024px){
+  .tourniquet-scene{--tourniquet-rayon:345px;--tourniquet-carte:225px;height:380px}
+  .tourniquet{height:265px}
+}
