@@ -11,13 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const motElement = document.querySelector(".hero-mot");
 
   if (motElement && !mouvementReduit) {
-    const mots = [
-      "Full-Stack",
-      "Laravel",
-      "Symfony",
-      "interfaces modernes",
-      "solutions sur mesure",
-    ];
+    const mots = ["Full-Stack", "Laravel", "Symfony", "sur mesure"];
     let indexMot = 0;
 
     setInterval(() => {
