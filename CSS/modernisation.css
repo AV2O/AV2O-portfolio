@@ -1955,3 +1955,26 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
 .contact-form .form-rgpd>span{flex:1 1 auto;min-width:0;line-height:1.6!important}
 .contact-form .form-rgpd label{display:inline!important;padding:0!important;line-height:inherit!important}
 .contact-form .form-rgpd a{font:inherit!important}
+
+/* Galerie 7 cartes : angles recalcules, rayon ajuste */
+.tourniquet-scene{--tourniquet-rayon:205px}
+.tourniquet-carte:nth-child(1){transform:rotateY(0deg) translateZ(var(--tourniquet-rayon))}
+.tourniquet-carte:nth-child(2){transform:rotateY(51.43deg) translateZ(var(--tourniquet-rayon))}
+.tourniquet-carte:nth-child(3){transform:rotateY(102.86deg) translateZ(var(--tourniquet-rayon))}
+.tourniquet-carte:nth-child(4){transform:rotateY(154.29deg) translateZ(var(--tourniquet-rayon))}
+.tourniquet-carte:nth-child(5){transform:rotateY(205.71deg) translateZ(var(--tourniquet-rayon))}
+.tourniquet-carte:nth-child(6){transform:rotateY(257.14deg) translateZ(var(--tourniquet-rayon))}
+.tourniquet-carte:nth-child(7){transform:rotateY(308.57deg) translateZ(var(--tourniquet-rayon))}
+@media(min-width:1024px){.tourniquet-scene{--tourniquet-rayon:345px}}
+
+/* Slides en attente des videos d'Abou : panneau propre, visible en presentation agrandie */
+.video-attente{display:none}
+.presentation-agrandie .ecran-slide.slide-active .video-attente{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:6;
+  background:rgba(0,0,0,.72);border:1px solid rgba(0,212,255,.65);border-radius:16px;
+  padding:26px 34px;color:#fff;text-align:center;backdrop-filter:blur(4px);max-width:88%;
+}
+.video-attente-icone{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:999px;background:#00d4ff;color:#001018;font-size:26px;padding-left:4px;box-sizing:border-box}
+.video-attente strong{font-size:1.15rem}
+.video-attente-version{color:#9fe8ff;font-weight:700}
