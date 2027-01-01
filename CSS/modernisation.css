@@ -1058,7 +1058,7 @@ main > section {
   position: sticky;
   top: 120px;
   min-height: calc(100svh - 120px);
-  background-image: url("../img/background-body.png");
+  background-image: url("../assets/background-body.svg?v=20270101-bg1");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -1497,7 +1497,7 @@ main > section.section-jeu { width: min(900px, 100%); }
 body {
   background-image:
     linear-gradient(rgba(5, 8, 10, 0.68), rgba(5, 8, 10, 0.68)),
-    url("../img/background-body.png");
+    url("../assets/background-body.svg?v=20270101-bg1");
 }
 @media (hover: none) {
   body { background-attachment: scroll; }
@@ -2068,3 +2068,13 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
 
 /* Galerie : images entieres visibles en plein, rien coupe (AV2O, CaptainHook, CityPulse, AlloCine) */
 .tourniquet-devant img.tourniquet-image-entiere{object-fit:contain;object-position:center;background:#050a10}
+
+/* Background optimise : WebP leger (avant PNG 1,17 Mo), meme rendu,
+   fond couleur immediat pendant le chargement, version mobile plus legere */
+html{background-color:#05080a}
+body{background-color:#05080a;background-image:linear-gradient(rgba(5,8,10,.68),rgba(5,8,10,.68)),url("../assets/background-body.svg?v=20270101-bg1")}
+main>section{background-image:url("../assets/background-body.svg?v=20270101-bg1")}
+@media(max-width:767px){
+  body{background-image:linear-gradient(rgba(5,8,10,.68),rgba(5,8,10,.68)),url("../assets/background-body-mobile.svg?v=20270101-bg1")}
+  main>section{background-image:url("../assets/background-body-mobile.svg?v=20270101-bg1")}
+}
