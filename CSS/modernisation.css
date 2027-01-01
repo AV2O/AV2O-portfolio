@@ -2045,3 +2045,9 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
   .tourniquet-scene{--tourniquet-rayon:345px;--tourniquet-carte:225px;height:380px}
   .tourniquet{height:265px}
 }
+
+/* Mes Projets : hierarchie titre, sous-titre, paragraphe, texte blanc plus petit */
+.project-card h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:800;line-height:1.2;margin:0 0 .3rem;color:#fff}
+.project-card h4{font-size:clamp(.95rem,1.4vw,1.05rem);font-weight:600;line-height:1.35;margin:0 0 .45rem}
+.project-card p{font-size:clamp(.92rem,1.3vw,1rem);line-height:1.55;color:#fff}
+.project-card .project-links{margin-top:.7rem}
