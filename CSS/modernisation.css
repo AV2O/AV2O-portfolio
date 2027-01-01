@@ -2244,3 +2244,9 @@ main>section::after{pointer-events:none}
 @media(min-width:768px) and (max-width:1023px){
   .section-logo-contact img{width:min(46vw,420px)}
 }
+
+/* Correctif logo contact : jamais masque par reveal-premium ni cache */
+@media(max-width:1023px){
+  main>section.section-logo-contact{display:flex!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important}
+  .section-logo-contact img.logo-contact-visible{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}
+}
