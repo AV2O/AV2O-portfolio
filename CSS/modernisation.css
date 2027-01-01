@@ -2220,72 +2220,28 @@ main>section::after{pointer-events:none}
   .btn-submit{min-height:40px;padding:.6rem 2rem;font-size:1.5rem}
 }
 
-/* Contact mobile et tablette : logo AV2O dans le vide sous les
-   informations de contact, comme une section de plus.
-   Avant : gros trou entre le bloc informations et le footer.
-   Maintenant : le petit trait en bas de la section contact separe,
-   puis le logo centre bouche le vide, trait de fermeture dessous.
-   Desktop inchange : contact en deux colonnes, pas de trou dessous. */
-.section-logo-contact{display:none}
-@media(max-width:1023px){
-  main>section.contact-section{margin-bottom:0}
-  main>section.section-logo-contact{
-    display:flex;flex-direction:column;justify-content:center;align-items:center;
-    width:100%;box-sizing:border-box;
-    margin-top:34px;margin-bottom:0;padding:0 16px;
-  }
-  .section-logo-contact img{
-    display:block;width:min(72vw,340px);height:auto;
-  }
-  main>section.section-logo-contact::after{
-    margin-top:38px !important;
-  }
+/* Contact : plus de grosse section logo sous le contact (retiree,
+   elle faisait moche). Le logo AV2O reste dans la box Informations
+   de contact, centre horizontalement et verticalement dans le vide
+   restant sous le texte. Marge basse de section resserree pour ne
+   pas recreer un trou avant le footer. */
+main>section.contact-section{margin-bottom:56px}
+@media(max-width:767px){
+  main>section.contact-section{margin-bottom:40px}
 }
-@media(min-width:768px) and (max-width:1023px){
-  .section-logo-contact img{width:min(46vw,420px)}
-}
-
-/* Correctif logo contact : jamais masque par reveal-premium ni cache */
-@media(max-width:1023px){
-  main>section.section-logo-contact{display:flex!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important}
-  .section-logo-contact img.logo-contact-visible{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}
-}
-
-/* Logo contact aussi en desktop : section propre centree sous le contact.
-   Avant : section masquee au-dela de 1023px, donc invisible sur grand ecran.
-   Maintenant : logo centre, trait separateur en bas de section, contact
-   deux colonnes inchange. */
-@media(min-width:1024px){
-  main>section.contact-section{margin-bottom:0}
-  main>section.section-logo-contact{
-    display:flex!important;flex-direction:column;justify-content:center;align-items:center;
-    width:100%;box-sizing:border-box;
-    margin-top:44px;margin-bottom:0;padding:0 16px;
-    opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;
-  }
-  .section-logo-contact img.logo-contact-visible{
-    display:block;width:min(34vw,460px);height:auto;
-    opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;
-  }
-  main>section.section-logo-contact::after{margin-top:44px!important}
-}
-
-/* Logo AV2O dans le vide de la box Informations de contact.
-   La box devient une colonne : le logo se pose en bas, centre,
-   dans l'espace libre sous le texte. Le gros logo sous la section
-   contact est conserve. */
 .contact-info{display:flex;flex-direction:column}
 .logo-info-contact{
-  margin-top:auto;padding-top:28px;
+  flex:1 1 auto;
   display:flex;justify-content:center;align-items:center;
+  padding:24px 0;
 }
 .logo-info-contact img{
-  display:block;width:min(78%,300px);height:auto;
+  display:block;width:min(78%,300px);height:auto;margin:0 auto;
   opacity:1!important;visibility:visible!important;
   transform:none!important;transition:none!important;
 }
 @media(max-width:767px){
-  .logo-info-contact{padding-top:24px}
+  .logo-info-contact{padding:20px 0}
   .logo-info-contact img{width:min(72vw,280px)}
 }
 @media(min-width:768px) and (max-width:1023px){
