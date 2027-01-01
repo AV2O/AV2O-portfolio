@@ -62,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const afficherSlide = (index) => {
+    // En boucle : après la dernière slide, on recommence au début.
     indexSlide = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       slide.classList.toggle("slide-active", i === indexSlide);
@@ -71,27 +72,40 @@ document.addEventListener("DOMContentLoaded", () => {
       point.classList.toggle("point-actif", i === indexSlide);
       point.setAttribute("aria-current", i === indexSlide ? "true" : "false");
     });
+    // La vidéo de la slide affichée repart du début à chaque passage.
+    const video = slideVideoActive();
+    if (video && video.readyState > 0) {
+      try { video.currentTime = 0; } catch (e) { /* pas encore prête */ }
+    }
     gererVideo();
   };
 
-  const demarrerCarrousel = () => {
-    if (mouvementReduit || slides.length < 2 || minuteurCarrousel) return;
-    // La slide vidéo CaptainHook reste affichée le temps de la regarder :
-    // pas d'avance automatique pendant qu'elle est active, les points
-    // permettent de passer aux autres projets.
-    if (slideVideoActive()) return;
-    minuteurCarrousel = setInterval(() => {
-      afficherSlide(indexSlide + 1);
-      // Arrivé sur la slide vidéo : on arrête l'avance automatique
-      if (slideVideoActive()) {
-        arreterCarrousel();
-      }
-    }, 3800);
-  };
+  /* Rotation toutes les 3 secondes, vidéo CaptainHook comprise :
+     les 3 secondes prennent le dessus, la slide change même si la
+     vidéo n'est pas terminée. Pause au survol, au focus et pendant
+     la présentation agrandie, reprise ensuite avec un délai complet. */
+  const DELAI_CARROUSEL = 3000;
+  const carrouselEnPause = () =>
+    mouvementReduit ||
+    slides.length < 2 ||
+    survolOuFocus ||
+    document.hidden ||
+    document.body.classList.contains("presentation-captainhook-active");
 
   const arreterCarrousel = () => {
-    clearInterval(minuteurCarrousel);
+    clearTimeout(minuteurCarrousel);
     minuteurCarrousel = null;
+  };
+
+  const demarrerCarrousel = () => {
+    arreterCarrousel();
+    if (carrouselEnPause()) return;
+    minuteurCarrousel = setTimeout(() => {
+      minuteurCarrousel = null;
+      if (carrouselEnPause()) return;
+      afficherSlide(indexSlide + 1);
+      demarrerCarrousel();
+    }, DELAI_CARROUSEL);
   };
 
   if (mouvementReduit) {
@@ -177,7 +191,9 @@ document.addEventListener("DOMContentLoaded", () => {
         arreterCarrousel();
         gererVideo();
       });
-      zoneEcran.addEventListener("focusout", () => {
+      zoneEcran.addEventListener("focusout", (e) => {
+        // Le focus reste dans le carrousel (points, boutons) : pause gardée.
+        if (e.relatedTarget && zoneEcran.contains(e.relatedTarget)) return;
         survolOuFocus = false;
         demarrerCarrousel();
         gererVideo();
@@ -202,6 +218,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       gererVideo();
     });
+
+    // Pause pendant la présentation agrandie, reprise à sa fermeture
+    // (sauf si le survol ou le focus gardent la pause).
+    if ("MutationObserver" in window) {
+      new MutationObserver(() => {
+        if (document.body.classList.contains("presentation-captainhook-active")) {
+          arreterCarrousel();
+        } else {
+          demarrerCarrousel();
+        }
+        gererVideo();
+      }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    }
   }
 
   /* ===== Inclinaison 3D de l'écran : desktop + souris uniquement ===== */
