@@ -24,10 +24,16 @@ header {
   box-sizing: border-box;
 }
 
-/* Menu mobile : aligné sous le header de 120px */
-.nav-menu {
-  top: 120px;
-  height: calc(100vh - 120px);
+/* Menu mobile : aligné sous le header de 120px.
+   Mobile/tablette uniquement : sans ce garde-fou, la hauteur
+   écrasait le height:auto desktop de layout.css et le menu
+   devenait un panneau invisible de 100vh qui bloquait les
+   clics et le hover sur la partie droite de la page. */
+@media (max-width: 1023px) {
+  .nav-menu {
+    top: 120px;
+    height: calc(100vh - 120px);
+  }
 }
 
 /* Hamburger centré verticalement dans les 120px */

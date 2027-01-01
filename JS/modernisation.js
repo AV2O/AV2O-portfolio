@@ -684,9 +684,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const cible = depart.cible;
     depart = null;
     if (!clic || !cible.closest) return;
-    const devant = cible.closest(".tourniquet-devant");
-    if (!devant || !(cible.tagName === "IMG" || cible.tagName === "FIGCAPTION")) return;
-    const titre = devant.querySelector("figcaption");
+    /* Toute la carte visible compte, devant comme dos pendant la
+       rotation ; en cas de clic dans un interstice, on prend la
+       premiere carte reellement sous le pointeur. */
+    let figure = cible.closest(".tourniquet-carte");
+    if (!figure && document.elementsFromPoint) {
+      const pile = document.elementsFromPoint(e.clientX, e.clientY);
+      for (const el of pile) {
+        if (el === scene) break;
+        if (el.closest) { figure = el.closest(".tourniquet-carte"); if (figure) break; }
+      }
+    }
+    if (!figure) return;
+    const titre = figure.querySelector("figcaption");
     if (titre) aller(titre.textContent.trim());
   }, true);
 });
