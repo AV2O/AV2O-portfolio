@@ -2140,3 +2140,24 @@ main>section::after{pointer-events:none}
   .contact-form input,.contact-form textarea{font-size:1.6rem}
 }
 .contact-form .form-rgpd label{font-size:inherit}
+
+/* Header desktop : liens moins espaces, aucun chevauchement avec le logo.
+   Avant : gap 35px partout en desktop, a 1024px le menu touchait le logo.
+   Maintenant : gap 20px en petit desktop, 28px a partir de 1280px,
+   et 24px minimum entre le logo et le menu. Burger inchange sous 1024px. */
+@media(min-width:1024px){
+  .navbar{gap:24px}
+  .name{flex:0 0 auto}
+  .nav-menu{gap:20px;flex:0 1 auto}
+  .nav-menu a{white-space:nowrap}
+}
+@media(min-width:1280px){
+  .nav-menu{gap:28px}
+}
+
+/* Galerie : texte d'aide centre entre les fleches, lisible sur mobile */
+.tourniquet-controles{width:min(640px,100%)}
+.tourniquet-aide{text-align:center;line-height:1.35;text-wrap:balance}
+@media(max-width:767px){
+  .tourniquet-aide{font-size:1.3rem}
+}
