@@ -2175,3 +2175,47 @@ main>section::after{pointer-events:none}
   .hero-ecran-zone{flex:1.15;max-width:720px}
 }
 .presentation-agrandie .ecran-pied{display:none!important}
+
+/* Qui suis-je : deux paragraphes espaces, animation mot a mot sur les deux */
+#qui-suis-je .propos p + p{margin-top:1.8rem}
+
+/* Contact mobile : box presque pleine largeur, champs moins epais.
+   Avant : box rentree d'environ 38px de chaque cote (main 20px +
+   section 18px), padding box 20px, champs 44px de haut.
+   Maintenant : box a 5px des bords, tout dedans, padding 14px,
+   champs 40px (toujours tactiles, pleine largeur), texte 16px
+   garde pour eviter le zoom iOS, RGPD petite case alignee. */
+@media(max-width:767px){
+  main>section.contact-section{
+    width:calc(100% + 30px);max-width:none;
+    margin-left:-15px;margin-right:-15px;
+    padding-left:0;padding-right:0;
+    box-sizing:border-box;
+  }
+  .contact-section h2{margin-left:33px;margin-right:33px}
+  .contact-content{width:100%;gap:16px;box-sizing:border-box}
+  .contact-form,.contact-info{
+    width:100%;box-sizing:border-box;
+    padding:16px 14px;border-radius:14px;
+  }
+  .contact-form{gap:10px}
+  .contact-form .form-group{gap:4px}
+  .contact-form label{font-size:1.4rem;line-height:1.35}
+  .contact-form input:not([type="checkbox"]),.contact-form textarea{
+    width:100%;box-sizing:border-box;
+    font-size:1.6rem;padding:8px 11px;
+    min-height:40px;border-radius:8px;
+  }
+  .contact-form textarea{min-height:88px}
+  .contact-form .form-group.form-rgpd{
+    display:flex!important;flex-direction:row!important;
+    align-items:flex-start!important;gap:10px!important;width:100%;
+  }
+  .contact-form .form-rgpd input[type="checkbox"]{
+    width:16px!important;height:16px!important;
+    min-width:16px!important;min-height:16px!important;max-width:16px!important;
+    margin:3px 0 0!important;padding:0!important;flex:0 0 16px!important;
+  }
+  .contact-form .form-rgpd>span{flex:1 1 auto;min-width:0;font-size:1.3rem;line-height:1.55}
+  .btn-submit{min-height:40px;padding:.6rem 2rem;font-size:1.5rem}
+}

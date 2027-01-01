@@ -497,32 +497,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* Texte Qui suis-je : apparition mot par mot avec zoom */
 (function () {
-  var p = document.querySelector('#qui-suis-je .propos p');
-  if (!p || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var mots = p.textContent.trim().split(/\s+/);
-  p.textContent = '';
-  mots.forEach(function (mot, i) {
-    var s = document.createElement('span');
-    s.className = 'mot-zoom';
-    s.textContent = mot;
-    s.style.transitionDelay = (i * 110) + 'ms'; s.style.animationDelay = (i * 110) + 'ms';
-    p.appendChild(s);
-    p.appendChild(document.createTextNode(' '));
+  var bloc = document.querySelector('#qui-suis-je .propos');
+  if (!bloc || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var paragraphes = bloc.querySelectorAll('p');
+  if (!paragraphes.length) return;
+  var compteur = 0;
+  paragraphes.forEach(function (p) {
+    var mots = p.textContent.trim().split(/\s+/);
+    p.textContent = '';
+    mots.forEach(function (mot) {
+      var s = document.createElement('span');
+      s.className = 'mot-zoom';
+      s.textContent = mot;
+      s.style.transitionDelay = (compteur * 110) + 'ms'; s.style.animationDelay = (compteur * 110) + 'ms';
+      compteur += 1;
+      p.appendChild(s);
+      p.appendChild(document.createTextNode(' '));
+    });
   });
   if (!("IntersectionObserver" in window)) {
-    p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('visible'); });
+    bloc.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('visible'); });
     return;
   }
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
-        p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.remove('efface'); void s.offsetWidth; s.classList.add('visible'); });
+        bloc.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.remove('efface'); void s.offsetWidth; s.classList.add('visible'); });
       } else {
-        p.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('efface'); s.classList.remove('visible'); });
+        bloc.querySelectorAll('.mot-zoom').forEach(function (s) { s.classList.add('efface'); s.classList.remove('visible'); });
       }
     });
   }, { threshold: 0, rootMargin: '-35% 0px -35% 0px' });
-  obs.observe(p);
+  obs.observe(bloc);
 })();
 
 
