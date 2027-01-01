@@ -1978,3 +1978,49 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
 .video-attente-icone{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:999px;background:#00d4ff;color:#001018;font-size:26px;padding-left:4px;box-sizing:border-box}
 .video-attente strong{font-size:1.15rem}
 .video-attente-version{color:#9fe8ff;font-weight:700}
+
+/* Corrections mobile du 1er janvier : header, flou, carrousel, galerie */
+.ecran-slide{transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+.ecran-slide.slide-active{transition:opacity .35s ease,transform .35s ease,visibility 0s;z-index:2}
+.ecran-slide .ecran-legende{opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
+.ecran-slide.slide-active .ecran-legende{opacity:1;visibility:visible;transition:opacity .18s ease .08s,visibility 0s}
+.ecran-pied{width:100%;box-sizing:border-box;justify-content:center;gap:2px;padding:0 8px 4px}
+.ecran-nav-point{flex:1 1 0;min-width:0;max-width:48px;width:auto}
+.tourniquet-controles{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px;width:min(520px,100%);margin:8px auto 0;padding:0 8px;box-sizing:border-box}
+.tourniquet-aide{text-align:center;min-width:0}
+.tourniquet-btn{flex:none}
+@media(max-width:1023px){
+  header{height:88px;max-height:88px;padding:0 12px;background:rgba(3,8,12,.97);-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+  .navbar{height:88px;max-height:88px;padding:0;gap:12px}
+  .name{flex:1 1 auto;min-width:0}
+  .brand-logo{justify-content:flex-start;max-width:100%}
+  .brand-logo img{width:min(58vw,230px);height:auto;max-width:100%;max-height:68px;object-fit:contain}
+  .burger{flex:0 0 48px}
+  .nav-menu{top:88px;height:calc(100dvh - 88px)}
+  html{scroll-padding-top:104px}
+  main section[id]{scroll-margin-top:104px}
+  main>section{position:relative;top:auto;min-height:0;background-attachment:scroll;filter:none!important;opacity:1!important;transform:none!important}
+  .hero{padding-top:28px;justify-content:flex-start;gap:32px}
+  .hero-texte{width:100%;box-sizing:border-box}
+  .hero-boutons{width:100%;flex-wrap:wrap;justify-content:center;gap:12px}
+  body:not(.presentation-captainhook-active) .carrousel-voile{display:none!important;opacity:0!important;pointer-events:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  body:not(.presentation-captainhook-active).carrousel-zoom-actif .hero-ecran-zone{transform:none!important;z-index:auto!important}
+  .gallery-section{overflow:hidden;padding-inline:8px;box-sizing:border-box}
+  .tourniquet-scene{--tourniquet-rayon:min(38vw,155px);--tourniquet-carte:min(43vw,175px);width:100%;height:350px;overflow:hidden}
+  .tourniquet{height:242px}
+  .tourniquet-devant img{height:calc(100% - 46px);object-fit:contain;background:#050b10}
+  .tourniquet-devant figcaption{height:46px;padding:4px 8px;box-sizing:border-box;text-align:center;line-height:1.15;font-size:.84rem;white-space:normal;overflow-wrap:break-word}
+  .tourniquet-dos{padding:12px;gap:7px}
+  .tourniquet-dos-logo{width:38%;max-width:76px}
+  .tourniquet-dos-nom{font-size:.92rem;line-height:1.15}
+  .tourniquet-dos-sous{font-size:.58rem;letter-spacing:.18em;line-height:1.3}
+}
+@media(min-width:768px) and (max-width:1023px){
+  header,.navbar{height:104px;max-height:104px}
+  .brand-logo img{width:min(46vw,320px);max-height:84px}
+  .nav-menu{top:104px;height:calc(100dvh - 104px)}
+  html{scroll-padding-top:120px}
+  main section[id]{scroll-margin-top:120px}
+  .tourniquet-scene{--tourniquet-rayon:260px;--tourniquet-carte:225px;height:390px}
+  .tourniquet{height:285px}
+}
