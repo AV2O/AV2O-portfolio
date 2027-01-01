@@ -2250,3 +2250,22 @@ main>section::after{pointer-events:none}
   main>section.section-logo-contact{display:flex!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important}
   .section-logo-contact img.logo-contact-visible{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}
 }
+
+/* Logo contact aussi en desktop : section propre centree sous le contact.
+   Avant : section masquee au-dela de 1023px, donc invisible sur grand ecran.
+   Maintenant : logo centre, trait separateur en bas de section, contact
+   deux colonnes inchange. */
+@media(min-width:1024px){
+  main>section.contact-section{margin-bottom:0}
+  main>section.section-logo-contact{
+    display:flex!important;flex-direction:column;justify-content:center;align-items:center;
+    width:100%;box-sizing:border-box;
+    margin-top:44px;margin-bottom:0;padding:0 16px;
+    opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;
+  }
+  .section-logo-contact img.logo-contact-visible{
+    display:block;width:min(34vw,460px);height:auto;
+    opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;
+  }
+  main>section.section-logo-contact::after{margin-top:44px!important}
+}
