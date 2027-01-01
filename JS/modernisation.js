@@ -631,3 +631,62 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.addEventListener('click',function(e){ if(!zone.contains(e.target)) relacher(); },true);
 })();
+
+/* Galerie : clic image ou titre vers la carte Mes Projets, bouton qui clignote.
+   Glisser distingue du clic par la distance parcourue. */
+document.addEventListener("DOMContentLoaded", () => {
+  const scene = document.getElementById("tourniquet-scene");
+  if (!scene) return;
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cibles = {
+    "CaptainHook": "projet-captainhook",
+    "FormePlus": "projet-formeplus",
+    "AlloCiné": "projet-allocine",
+    "Agent IA personnel": "projet-agent-ia",
+    "GourmeTech": "projet-gourmetech",
+    "CityPulse": "projet-citypulse"
+  };
+  function aller(nom) {
+    const carte = document.getElementById(cibles[nom] || "");
+    if (!carte) return;
+    history.replaceState(null, "", "#" + carte.id);
+    carte.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "center" });
+    const bouton = carte.querySelector(".project-links a");
+    if (bouton) {
+      bouton.classList.remove("bouton-clignote");
+      void bouton.offsetWidth;
+      bouton.classList.add("bouton-clignote");
+      setTimeout(() => bouton.classList.remove("bouton-clignote"), reduit ? 2000 : 1700);
+    }
+    setTimeout(() => carte.focus({ preventScroll: true }), reduit ? 50 : 650);
+  }
+  scene.querySelectorAll(".tourniquet-carte").forEach((figure) => {
+    const titre = figure.querySelector("figcaption");
+    const devant = figure.querySelector(".tourniquet-devant");
+    if (!titre || !devant || !cibles[titre.textContent.trim()]) return;
+    figure.removeAttribute("aria-hidden");
+    devant.setAttribute("tabindex", "0");
+    devant.setAttribute("role", "link");
+    devant.setAttribute("aria-label", "Voir " + titre.textContent.trim() + " dans Mes Projets");
+    devant.classList.add("tourniquet-lien-projet");
+    devant.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aller(titre.textContent.trim()); }
+    });
+  });
+  let depart = null;
+  scene.addEventListener("pointerdown", (e) => {
+    depart = { x: e.clientX, y: e.clientY, t: Date.now(), cible: e.target };
+  }, true);
+  scene.addEventListener("pointerup", (e) => {
+    if (!depart) return;
+    const dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+    const clic = Math.hypot(dx, dy) < 8 && Date.now() - depart.t < 600;
+    const cible = depart.cible;
+    depart = null;
+    if (!clic || !cible.closest) return;
+    const devant = cible.closest(".tourniquet-devant");
+    if (!devant || !(cible.tagName === "IMG" || cible.tagName === "FIGCAPTION")) return;
+    const titre = devant.querySelector("figcaption");
+    if (titre) aller(titre.textContent.trim());
+  }, true);
+});
