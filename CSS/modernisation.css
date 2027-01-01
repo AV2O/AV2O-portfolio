@@ -2061,3 +2061,7 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
 
 /* Galerie agent IA : logo entier visible, sans coupe */
 .tourniquet-devant img.tourniquet-image-agent-ia{object-fit:contain;object-position:center;background:#050a10}
+
+/* Carrousel agent IA : image entiere centree, mobile tablette desktop */
+.ecran-slide.slide-agent-ia>img.ecran-image-agent-ia{object-fit:contain;object-position:center;background:#050a10}
+.presentation-agrandie .ecran-slide.slide-agent-ia>img.ecran-image-agent-ia{object-fit:contain;object-position:center;background:#050a10}
