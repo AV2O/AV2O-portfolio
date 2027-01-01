@@ -2115,3 +2115,28 @@ main>section::after{pointer-events:none}
   }
   main>section{background-image:none}
 }
+
+/* Contact et boutons projets : une taille en dessous, harmonise comme Mes Projets.
+   Avant : labels et infos en --fs-body (15 a 17px), champs 16px, titre infos 19px,
+   mais sous-titres infos a 11px en desktop (Localisation petit, Caen enorme).
+   Maintenant : echelle reguliere titre 17, sous-titre 14, texte 15, champs 15
+   (16 sur mobile pour eviter le zoom iOS au focus), zones tactiles 44px minimum. */
+.contact-form,.contact-info{padding:22px}
+.contact-form{gap:1.2rem}
+.contact-form .form-group{margin-bottom:0;gap:.4rem}
+.contact-form label{font-size:1.5rem;line-height:1.4}
+.contact-form input,.contact-form textarea{font-size:1.5rem;padding:10px 12px;min-height:44px}
+.contact-form textarea{min-height:104px}
+.contact-form .form-rgpd>span{font-size:1.3rem;line-height:1.55}
+.btn-submit{font-size:1.5rem;min-height:44px;padding:.7rem 2.2rem}
+.contact-info h3{font-size:1.7rem;margin:0 0 1.4rem}
+.info-item{margin-bottom:1.4rem}
+.info-item h4{font-size:1.4rem;line-height:1.35;margin:0 0 .35rem;color:var(--titre1)}
+.info-item p,.info-description p{font-size:1.5rem;line-height:1.55}
+.info-description{margin-top:1.4rem}
+.project-links a{font-size:1.35rem;padding:9px 16px;min-height:44px}
+@media(max-width:767px){
+  .contact-form,.contact-info{padding:20px}
+  .contact-form input,.contact-form textarea{font-size:1.6rem}
+}
+.contact-form .form-rgpd label{font-size:inherit}
