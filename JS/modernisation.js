@@ -310,14 +310,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const finGlissement = () => {
     if (!glissement) return;
     glissement = null;
-    cible = Math.round(angle / 60) * 60; /* se recale sur une image */
+    var pasAngle = 360 / anneau.children.length; cible = Math.round(angle / pasAngle) * pasAngle;
   };
   scene.addEventListener("pointerup", finGlissement);
   scene.addEventListener("pointercancel", finGlissement);
 
   const pas = (sens) => {
-    const baseAngle = cible !== null ? cible : Math.round(angle / 60) * 60;
-    cible = baseAngle + sens * 60;
+    const pasAngle = 360 / anneau.children.length;
+    const baseAngle = cible !== null ? cible : Math.round(angle / pasAngle) * pasAngle;
+    cible = baseAngle + sens * pasAngle;
   };
   const precedent = document.getElementById("tourniquet-precedent");
   const suivant = document.getElementById("tourniquet-suivant");
@@ -513,28 +514,35 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
-/* ===== Ancre CaptainHook : présentation carrousel + zoom auto libérable ===== */
+/* ===== Presentations projets : CaptainHook (videos) + FormePlus, Agent IA, AlloCine (en attente des videos d'Abou) ===== */
 (function () {
-  var lien = document.getElementById('lien-demo-captainhook');
   var zone = document.getElementById('presentation-captainhook');
-  if (!lien || !zone) return;
+  if (!zone) return;
   var points = zone.querySelectorAll('.ecran-nav-point');
+  var slides = zone.querySelectorAll('.ecran-slide');
   var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var configs = [
+    { lien: 'lien-demo-captainhook', nom: 'CaptainHook', desktop: 0, mobile: 1 },
+    { lien: 'lien-demo-formeplus', nom: 'FormePlus', desktop: 2, mobile: 2 },
+    { lien: 'lien-demo-agent-ia', nom: 'Agent IA personnel', desktop: 5, mobile: 5 },
+    { lien: 'lien-demo-allocine', nom: 'AlloCiné', desktop: 6, mobile: 6 }
+  ];
   var fleche = document.createElement('button');
   fleche.type = 'button';
   fleche.className = 'fleche-demo-mobile';
   fleche.textContent = 'Version mobile';
-  fleche.setAttribute('aria-label', 'Voir la même présentation CaptainHook en version mobile');
   zone.appendChild(fleche);
-  var minuteurFleche = null;
-  var zoomAuto = false;
-
   var fermer = document.createElement('button');
   fermer.type = 'button';
   fermer.className = 'fermer-presentation';
   fermer.textContent = '✕';
   fermer.setAttribute('aria-label', 'Fermer la présentation');
   zone.appendChild(fermer);
+  var minuteurFleche = null;
+  var zoomAuto = false;
+  var configActive = configs[0];
+  var lienActif = null;
+  var versionMobile = false;
   function appliquerZoom() {
     document.body.classList.add('presentation-captainhook-active');
     zone.classList.add('presentation-agrandie');
@@ -549,17 +557,27 @@ document.addEventListener("DOMContentLoaded", () => {
     fleche.classList.remove('visible');
     clearTimeout(minuteurFleche);
   }
-  // Liberté totale : tout scroll ou interaction relâche le zoom auto.
   ['wheel', 'touchmove'].forEach(function (ev) {
     window.addEventListener(ev, relacherZoom, { passive: true });
   });
   window.addEventListener('keydown', function (e) {
     if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key) !== -1) relacherZoom();
+    if (e.key === 'Escape' && zoomAuto) { relacherZoom(); if (lienActif) lienActif.focus(); }
   });
   document.addEventListener('click', function (e) {
     if (zoomAuto && !zone.contains(e.target)) relacherZoom();
   });
-
+  function majVersion() {
+    fleche.textContent = versionMobile ? 'Version ordi' : 'Version mobile';
+    fleche.setAttribute('aria-label', versionMobile
+      ? 'Revenir à la présentation ' + configActive.nom + ' en version ordi'
+      : 'Voir la même présentation ' + configActive.nom + ' en version mobile');
+    var slide = slides[versionMobile ? configActive.mobile : configActive.desktop];
+    if (slide) {
+      var label = slide.querySelector('.video-attente-version');
+      if (label) label.textContent = versionMobile ? 'Version mobile' : 'Version ordi';
+    }
+  }
   function montrer(index, avecFleche) {
     if (points[index]) points[index].click();
     zone.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' });
@@ -573,22 +591,23 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, reduit ? 50 : 750);
   }
-  fermer.addEventListener('click', function(){ relacherZoom(); lien.focus(); });
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && zoomAuto) { relacherZoom(); lien.focus(); }
-  });
-  lien.addEventListener('click', function (e) {
-    e.preventDefault();
-    versionMobile = false;
-    fleche.textContent = 'Version mobile';
-    montrer(0, true);
-  });
-  var versionMobile = false;
+  fermer.addEventListener('click', function () { relacherZoom(); if (lienActif) lienActif.focus(); });
   fleche.addEventListener('click', function () {
     versionMobile = !versionMobile;
-    fleche.textContent = versionMobile ? 'Version ordi' : 'Version mobile';
-    fleche.setAttribute('aria-label', versionMobile ? 'Revenir \u00e0 la pr\u00e9sentation CaptainHook en version ordi' : 'Voir la m\u00eame pr\u00e9sentation CaptainHook en version mobile');
-    montrer(versionMobile ? 1 : 0, false);
+    majVersion();
+    montrer(versionMobile ? configActive.mobile : configActive.desktop, false);
+  });
+  configs.forEach(function (config) {
+    var lien = document.getElementById(config.lien);
+    if (!lien) return;
+    lien.addEventListener('click', function (e) {
+      e.preventDefault();
+      configActive = config;
+      lienActif = lien;
+      versionMobile = false;
+      majVersion();
+      montrer(config.desktop, true);
+    });
   });
 })();
 
