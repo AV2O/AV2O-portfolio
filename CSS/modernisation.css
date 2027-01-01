@@ -2094,3 +2094,18 @@ main>section::after{pointer-events:none}
 @media(prefers-reduced-motion:reduce){
   .project-links a.bouton-clignote{animation:none;background:#00d4ff;color:#001018;outline:3px solid #fff;outline-offset:3px}
 }
+
+/* Background mobile : image entiere visible, cadrage portrait plein ecran.
+   Avant : image paysage en cover sur ecran portrait et sections hautes,
+   seuls le centre restait visible, cotes coupes.
+   Maintenant : version portrait 740x1600 (image entiere au centre,
+   extensions miroir assombries), fixee a l'ecran, sections transparentes. */
+@media(max-width:767px){
+  body{background-color:#05080a;background-image:none}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(5,8,10,.45),rgba(5,8,10,.45)),url("../assets/background-body-mobile.svg?v=20270101-bg2");
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+  }
+  main>section{background-image:none}
+}
