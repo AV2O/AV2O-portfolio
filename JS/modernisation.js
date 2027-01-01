@@ -264,16 +264,26 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!scene || !anneau) return;
 
   const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DELAI_ROTATION = 3000; /* une carte toutes les 3 secondes */
   let angle = 0;
   let cible = null;
-  let enPause = false;
+  let survol = false;
+  let focus = false;
   let glissement = null;
   let dernierTemps = null;
+  let tempsDepuisRotation = 0;
 
   const appliquer = () => {
     anneau.style.transform = "rotateY(" + angle.toFixed(2) + "deg)";
   };
   appliquer();
+
+  const pas = (sens) => {
+    const pasAngle = 360 / anneau.children.length;
+    const baseAngle = cible !== null ? cible : Math.round(angle / pasAngle) * pasAngle;
+    cible = baseAngle + sens * pasAngle;
+    tempsDepuisRotation = 0;
+  };
 
   const boucle = (temps) => {
     if (dernierTemps === null) dernierTemps = temps;
@@ -284,22 +294,32 @@ document.addEventListener("DOMContentLoaded", () => {
       angle += ecart * Math.min(1, delta / 220);
       if (Math.abs(ecart) < 0.05) { angle = cible; cible = null; }
       appliquer();
-    } else if (!enPause && !glissement && !mouvementReduit) {
-      angle -= delta * 0.012; /* rotation lente */
-      appliquer();
+    } else if (!survol && !focus && !glissement && !mouvementReduit && !document.hidden) {
+      tempsDepuisRotation += delta;
+      if (tempsDepuisRotation >= DELAI_ROTATION) pas(-1);
     }
     requestAnimationFrame(boucle);
   };
   requestAnimationFrame(boucle);
 
-  scene.addEventListener("mouseenter", () => { enPause = true; });
-  scene.addEventListener("mouseleave", () => { enPause = false; });
-  scene.addEventListener("focusin", () => { enPause = true; });
-  scene.addEventListener("focusout", () => { enPause = false; });
+  /* Pause au survol et au focus, reprise avec un delai complet de 3 s. */
+  const zoneGalerie = document.getElementById("galerie") || scene;
+  zoneGalerie.addEventListener("mouseenter", () => { survol = true; });
+  zoneGalerie.addEventListener("mouseleave", () => {
+    survol = false;
+    tempsDepuisRotation = 0;
+  });
+  zoneGalerie.addEventListener("focusin", () => { focus = true; });
+  zoneGalerie.addEventListener("focusout", (e) => {
+    if (zoneGalerie.contains(e.relatedTarget)) return;
+    focus = false;
+    tempsDepuisRotation = 0;
+  });
 
   scene.addEventListener("pointerdown", (e) => {
     glissement = { x: e.clientX, angleDepart: angle };
     cible = null;
+    tempsDepuisRotation = 0;
     scene.setPointerCapture(e.pointerId);
   });
   scene.addEventListener("pointermove", (e) => {
@@ -310,16 +330,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const finGlissement = () => {
     if (!glissement) return;
     glissement = null;
+    tempsDepuisRotation = 0;
     var pasAngle = 360 / anneau.children.length; cible = Math.round(angle / pasAngle) * pasAngle;
   };
   scene.addEventListener("pointerup", finGlissement);
   scene.addEventListener("pointercancel", finGlissement);
 
-  const pas = (sens) => {
-    const pasAngle = 360 / anneau.children.length;
-    const baseAngle = cible !== null ? cible : Math.round(angle / pasAngle) * pasAngle;
-    cible = baseAngle + sens * pasAngle;
-  };
   const precedent = document.getElementById("tourniquet-precedent");
   const suivant = document.getElementById("tourniquet-suivant");
   if (precedent) precedent.addEventListener("click", () => pas(1));
