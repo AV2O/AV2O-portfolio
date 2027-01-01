@@ -2269,3 +2269,28 @@ main>section::after{pointer-events:none}
   }
   main>section.section-logo-contact::after{margin-top:44px!important}
 }
+
+/* Logo AV2O dans le vide de la box Informations de contact.
+   La box devient une colonne : le logo se pose en bas, centre,
+   dans l'espace libre sous le texte. Le gros logo sous la section
+   contact est conserve. */
+.contact-info{display:flex;flex-direction:column}
+.logo-info-contact{
+  margin-top:auto;padding-top:28px;
+  display:flex;justify-content:center;align-items:center;
+}
+.logo-info-contact img{
+  display:block;width:min(78%,300px);height:auto;
+  opacity:1!important;visibility:visible!important;
+  transform:none!important;transition:none!important;
+}
+@media(max-width:767px){
+  .logo-info-contact{padding-top:24px}
+  .logo-info-contact img{width:min(72vw,280px)}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .logo-info-contact img{width:min(46vw,340px)}
+}
+@media(min-width:1024px){
+  .logo-info-contact img{width:min(88%,320px)}
+}
