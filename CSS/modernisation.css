@@ -2056,3 +2056,5 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
 .project-card h3{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;line-height:1.15;margin:0 0 .5rem;color:#fff}
 .project-card h4{font-size:var(--fs-h4);font-weight:600;line-height:normal;margin:0 0 .75rem;color:var(--titre1)}
 .project-card p{font-size:clamp(1.125rem,1vw + 1rem,1.25rem);line-height:1.6;color:#fff}
+
+.logo-agent-ia-carte{width:100%;height:auto;border-radius:5px;margin-bottom:14px}
