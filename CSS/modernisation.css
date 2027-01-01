@@ -1928,3 +1928,15 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
   .brand-logo img{height:auto!important;max-height:84px;max-width:min(62vw,300px);object-fit:contain}
   .hero-boutons{position:relative;z-index:2}
 }
+
+/* Case RGPD : petite, alignee sur la premiere ligne du texte */
+.form-rgpd{align-items:flex-start!important;gap:10px!important}
+.form-rgpd input[type="checkbox"]{
+  width:16px!important;height:16px!important;
+  min-width:16px!important;min-height:16px!important;
+  margin:3px 0 0!important;padding:0!important;
+  flex:0 0 16px!important;accent-color:#00d4ff;cursor:pointer;
+}
+.form-rgpd>span{line-height:1.6!important}
+.form-rgpd label{padding:0!important;line-height:inherit!important}
+.form-rgpd a{font:inherit!important;background:none!important;box-shadow:none!important}
