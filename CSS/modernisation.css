@@ -2078,3 +2078,9 @@ main>section{background-image:url("../assets/background-body.svg?v=20270101-bg1"
   body{background-image:linear-gradient(rgba(5,8,10,.68),rgba(5,8,10,.68)),url("../assets/background-body-mobile.svg?v=20270101-bg1")}
   main>section{background-image:url("../assets/background-body-mobile.svg?v=20270101-bg1")}
 }
+
+/* Mes Projets : liens toujours cliquables et hover net, agent IA compris */
+main>section::after{pointer-events:none}
+.project-links{position:relative;z-index:10}
+.project-links a{position:relative;z-index:11;pointer-events:auto}
+.project-links a:hover,.project-links a:focus-visible,.project-links a:active{background:#00d4ff;color:#001018}
