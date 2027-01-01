@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     voile.className = "carrousel-voile";
     voile.setAttribute("aria-hidden", "true");
     document.body.appendChild(voile);
-    const sourisFine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sourisFine = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
     if (zoneEcran) {
       let zoomRects = null;
       const desactiverZoom = () => {
@@ -590,4 +590,23 @@ document.addEventListener("DOMContentLoaded", () => {
     fleche.setAttribute('aria-label', versionMobile ? 'Revenir \u00e0 la pr\u00e9sentation CaptainHook en version ordi' : 'Voir la m\u00eame pr\u00e9sentation CaptainHook en version mobile');
     montrer(versionMobile ? 1 : 0, false);
   });
+})();
+
+/* Zoom carrousel : jamais au tactile, relache immediat au scroll/clic/Echap */
+(function(){
+  var zone=document.querySelector('.hero-ecran-zone'); if(!zone) return;
+  function relacher(){
+    if(document.body.classList.contains('presentation-captainhook-active')) return;
+    if(!document.body.classList.contains('carrousel-zoom-actif')) return;
+    document.body.classList.add('carrousel-zoom-relache');
+    document.body.classList.remove('carrousel-zoom-actif');
+    setTimeout(function(){document.body.classList.remove('carrousel-zoom-relache')},450);
+  }
+  window.addEventListener('wheel',relacher,{passive:true});
+  window.addEventListener('scroll',relacher,{passive:true});
+  window.addEventListener('touchstart',relacher,{passive:true});
+  document.addEventListener('keydown',function(e){
+    if(['Escape','ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)) relacher();
+  });
+  document.addEventListener('click',function(e){ if(!zone.contains(e.target)) relacher(); },true);
 })();
