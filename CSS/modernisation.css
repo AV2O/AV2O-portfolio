@@ -2058,3 +2058,6 @@ body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,backgr
 .project-card p{font-size:clamp(1.125rem,1vw + 1rem,1.25rem);line-height:1.6;color:#fff}
 
 .logo-agent-ia-carte{width:100%;height:auto;border-radius:5px;margin-bottom:14px}
+
+/* Galerie agent IA : logo entier visible, sans coupe */
+.tourniquet-devant img.tourniquet-image-agent-ia{object-fit:contain;object-position:center;background:#050a10}
