@@ -412,6 +412,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   const sections = [...document.querySelectorAll("main > section")];
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(max-width: 1023px), (hover: none), (pointer: coarse)").matches) return;
   let ticking = false;
   const pousser = () => {
     sections.forEach((section, index) => {
@@ -437,6 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   const sections = [...document.querySelectorAll("main > section:not(.hero)")];
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(max-width: 1023px), (hover: none), (pointer: coarse)").matches) return;
   let ticking = false;
   const entree = () => {
     sections.forEach((section) => {
