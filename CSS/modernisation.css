@@ -2219,3 +2219,28 @@ main>section::after{pointer-events:none}
   .contact-form .form-rgpd>span{flex:1 1 auto;min-width:0;font-size:1.3rem;line-height:1.55}
   .btn-submit{min-height:40px;padding:.6rem 2rem;font-size:1.5rem}
 }
+
+/* Contact mobile et tablette : logo AV2O dans le vide sous les
+   informations de contact, comme une section de plus.
+   Avant : gros trou entre le bloc informations et le footer.
+   Maintenant : le petit trait en bas de la section contact separe,
+   puis le logo centre bouche le vide, trait de fermeture dessous.
+   Desktop inchange : contact en deux colonnes, pas de trou dessous. */
+.section-logo-contact{display:none}
+@media(max-width:1023px){
+  main>section.contact-section{margin-bottom:0}
+  main>section.section-logo-contact{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    width:100%;box-sizing:border-box;
+    margin-top:34px;margin-bottom:0;padding:0 16px;
+  }
+  .section-logo-contact img{
+    display:block;width:min(72vw,340px);height:auto;
+  }
+  main>section.section-logo-contact::after{
+    margin-top:38px !important;
+  }
+}
+@media(min-width:768px) and (max-width:1023px){
+  .section-logo-contact img{width:min(46vw,420px)}
+}
