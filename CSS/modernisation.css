@@ -1918,3 +1918,13 @@ body.carrousel-zoom-actif .hero-ecran-zone{will-change:transform}
 
 /* Logo exact fourni par Abou (image telle quelle, fond noir) : aucun filtre ajoute */
 .brand-logo img{filter:none}
+
+/* Zoom carrousel : tactile/mobile totalement desactive, relache rapide desktop */
+body.carrousel-zoom-relache .hero-ecran-zone{transition:transform .35s ease!important}
+body.carrousel-zoom-relache .carrousel-voile{transition:opacity .18s ease,background-color .18s ease,backdrop-filter .18s ease!important;opacity:0!important;pointer-events:none!important}
+@media (max-width:1023px),(hover:none),(pointer:coarse){
+  body:not(.presentation-captainhook-active).carrousel-zoom-actif .hero-ecran-zone{transform:none!important;z-index:auto!important}
+  body:not(.presentation-captainhook-active) .carrousel-voile{opacity:0!important;pointer-events:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .brand-logo img{height:auto!important;max-height:84px;max-width:min(62vw,300px);object-fit:contain}
+  .hero-boutons{position:relative;z-index:2}
+}
