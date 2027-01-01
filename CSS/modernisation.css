@@ -1915,3 +1915,6 @@ body.carrousel-zoom-actif .carrousel-voile{opacity:1!important;background:rgba(0
 .hero-ecran-zone{--legende-h:96px}
 @media(max-width:767px){.hero-ecran-zone{--legende-h:88px}}
 body.carrousel-zoom-actif .hero-ecran-zone{will-change:transform}
+
+/* Logo exact fourni par Abou (image telle quelle, fond noir) : aucun filtre ajoute */
+.brand-logo img{filter:none}
